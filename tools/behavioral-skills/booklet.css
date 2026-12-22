@@ -148,6 +148,16 @@
 .as-result ul { margin: 0; padding-inline-start: 1.2em; }
 .as-gap { border-color: var(--cp-book-rubric); }
 .as-strength { border-color: var(--cp-book-muted); }
+.as-result.as-standout {
+  border: 3px double var(--cp-book-rule);
+  outline: 1px solid var(--cp-book-hair);
+  outline-offset: 3px;
+  margin: 1.1em 4px 1.25em;
+  padding: .75em 1em .85em;
+}
+.as-standout h3::before, .as-standout h3::after { content: "❧"; color: var(--cp-book-rubric); font-variant-caps: normal; }
+.as-standout h3::before { margin-inline-end: .45em; }
+.as-standout h3::after { display: inline-block; margin-inline-start: .45em; transform: scaleX(-1); }
 
 .as-level-edit { display: flex; align-items: end; flex-wrap: wrap; gap: 0 .75em; margin-bottom: .5em; }
 .as-level-edit .as-field { flex: 1 1 9em; }

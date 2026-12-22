@@ -462,23 +462,26 @@ function resultSections(record, direct = false) {
   }));
   const rated = rows.filter(row => row.answer).length;
   const lists = [
+    ["standout", "Standout strengths", "Skills flagged as standout: distinctive strengths worth leaning into as you grow.",
+      row => row.answer[1] && resultFor(row.answer, row.expected) !== "gap"],
     ["strength", "Strengths to build from", "Invest here to build on outcomes you already deliver.",
-      "No above-expectation or standout ratings at or above the bar yet."],
+      row => !row.answer[1] && resultFor(row.answer, row.expected) === "strength", "No above-expectation ratings yet."],
     ["gap", "Below the bar", "Bring these skills up to the expectation for your level.",
-      "No rated skills are below the bar."]
+      row => resultFor(row.answer, row.expected) === "gap", "No rated skills are below the bar."]
   ];
   return [
     small(`${record.name || "Unnamed assessment"} | ${level?.name ?? "No level selected"} | ${rated} of ${skills.length} rated`),
     !level ? p("Choose a current level in the assessment to see strengths and gaps against expectations.") : null,
     !rated ? p("Rate at least one skill to see results. Unanswered skills do not count as gaps.") : null,
-    ...(level && rated ? lists.map(([kind, title, description, empty]) => {
-      const matches = rows.filter(({ answer, expected }) => resultFor(answer, expected) === kind);
+    ...(level && rated ? lists.map(([kind, title, description, test, empty]) => {
+      const matches = rows.filter(row => row.answer && test(row));
+      if (!matches.length && !empty) return null;
       return el("section", { class: `as-result as-${kind}` }, el("h3", {}, title), p(description),
         matches.length ? el("ul", {}, matches.map(({ skill, answer, expected }) =>
           el("li", {}, el("strong", {}, skill.name),
-            ` — ${ratingName(answer[0])}; ${expected === null ? "not expected at this level" : `expected: ${expectationName(expected)}`}${answer[1] ? "; standout" : ""}.`))) : small(empty));
+            ` — ${ratingName(answer[0])}; ${expected === null ? "not expected at this level" : `expected: ${expectationName(expected)}`}.`))) : small(empty));
     }) : [])
-  ];
+  ].filter(Boolean);
 }
 
 function resultsView() {
@@ -516,18 +519,46 @@ async function importDirect(raw, id) {
   const activeBaseline = workspace.baseline;
   const mismatch = assessment.baseline !== await fingerprint(activeBaseline);
   if (workspace.baseline !== activeBaseline) throw new Error("The baseline changed. Try importing again.");
+  const manager = assessment.assessor === "manager";
   const warnings = [];
+  if (manager) warnings.push(`This file is a manager’s assessment of ${assessment.name}, not a self-assessment. It will replace your manager assessment of ${target.record.name}.`);
   if (assessment.name.toLowerCase() !== target.record.name.toLowerCase()) {
     warnings.push(`The file is for ${assessment.name}; you selected ${target.record.name}.`);
   }
-  if (mismatch) warnings.push("This file uses a different baseline. Only matching skill IDs will be compared.");
-  if (target.imported) warnings.push("This will replace the previous self-assessment for this person.");
+  if (mismatch) warnings.push("This file uses a different baseline. Only matching skill IDs will be kept.");
+  if (!manager && target.imported) warnings.push("This will replace the previous self-assessment for this person.");
   if (warnings.length && !window.confirm(`${warnings.join("\n\n")}\n\nImport anyway?`)) return;
+  if (manager) {
+    const levelId = activeBaseline.levels.some(level => level.id === assessment.level.id) ? assessment.level.id : "";
+    changeRecord(id, record => {
+      Object.assign(record, reconcileRecord({ name: record.name, levelId, ratings: assessment.ratings }, activeBaseline));
+    });
+    tell("Manager assessment imported.");
+    directId = id;
+    teamView = "rating";
+    render(true);
+    return;
+  }
   change(next => { next.directs.find(direct => direct.id === id).imported = assessment; });
   tell(mismatch ? "Imported with a baseline mismatch. Only matching skill IDs are compared." : "Self-assessment imported.");
   directId = id;
   teamView = "comparison";
   render(true);
+}
+
+async function exportDirect(direct) {
+  const { record } = direct;
+  const level = workspace.baseline.levels.find(item => item.id === record.levelId);
+  const ratings = Object.fromEntries(shownSkills(record, true)
+    .filter(skill => record.ratings[skill.id]).map(skill => [skill.id, record.ratings[skill.id]]));
+  if (!level || !Object.keys(ratings).length) {
+    throw new Error(`Select ${record.name}’s level and rate at least one skill before exporting.`);
+  }
+  const slug = record.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "direct";
+  download("assessment", {
+    name: record.name, level: { id: level.id, name: level.name }, assessor: "manager", ratings,
+    baseline: await fingerprint(workspace.baseline), date: new Date().toISOString()
+  }, `manager-assessment-${slug}`);
 }
 
 function reviewRow(skill, direct, level) {
@@ -611,6 +642,7 @@ function directView() {
         button("Compare", () => { teamView = "comparison"; render(true); }, { "aria-pressed": teamView === "comparison" ? "true" : "false" }),
         button("Manager results", () => { teamView = "results"; render(true); }, { "aria-pressed": teamView === "results" ? "true" : "false" }),
         button("Import self-assessment", () => chooseFile("assessment", raw => importDirect(raw, direct.id))),
+        button("Export manager assessment", () => exportDirect(currentDirect())),
         button("Remove direct report", () => {
           if (!window.confirm(`Remove ${direct.record.name} and both assessments from this notebook?`)) return;
           change(next => { next.directs = next.directs.filter(item => item.id !== direct.id); });

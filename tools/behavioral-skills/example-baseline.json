@@ -613,21 +613,6 @@
             ]
           },
           {
-            "id": "identifies-risks-early-in-development-process",
-            "name": "Identifies risks early in development process",
-            "group": "Quality Code and Engineering Lifecycle",
-            "descriptions": [
-              "Sees risks during implementation",
-              "Flags risks during planning",
-              "Pre-mortems risks"
-            ],
-            "starts": [
-              "level-61",
-              "level-62",
-              "level-64"
-            ]
-          },
-          {
             "id": "takes-personal-accountability-for-customer-experience",
             "name": "Takes personal accountability for customer experience",
             "group": "Customer Focus",

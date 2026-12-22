@@ -177,6 +177,7 @@ export function readAssessment(raw) {
   return {
     name: text(raw.name, "Person name"),
     level: { id: id(raw.level.id), name: text(raw.level.name, "Level name") },
+    assessor: raw.assessor === "manager" ? "manager" : "self",
     baseline: raw.baseline, date: raw.date, ratings: readRatings(raw.ratings)
   };
 }
