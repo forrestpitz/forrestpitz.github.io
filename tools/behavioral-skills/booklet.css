@@ -29,6 +29,21 @@
 }
 .as-framing blockquote p { margin-bottom: .2em; }
 .as-framing p:last-child { margin-bottom: 0; }
+.as-chart { margin: 1em 0 1.1em; }
+.as-chart svg { display: block; width: 100%; max-width: 30em; height: auto; margin: 0 auto; overflow: visible; }
+.as-chart text { font-family: var(--serif, inherit); font-size: 12px; fill: var(--cp-book-ink); }
+.as-chart-grid line { stroke: var(--cp-book-rule); stroke-width: 1; }
+.as-chart-grid text, .as-chart-labels text:nth-child(n+6) { fill: var(--cp-book-muted); }
+.as-chart-bars rect { fill: var(--cp-book-hair); stroke: var(--cp-book-ink); stroke-width: .75; }
+.as-chart-bars .as-chart-strong { fill: var(--cp-book-muted); }
+.as-chart-bars .as-chart-low { fill: var(--cp-book-rubric); }
+.as-chart-bars .as-chart-reach { fill: url(#as-chart-hatch); stroke: var(--cp-book-rubric); stroke-dasharray: 2 2; }
+.as-chart-bars .as-chart-gain { fill: var(--cp-book-rubric); fill-opacity: .35; stroke: var(--cp-book-rubric); }
+.as-chart-bars text { font-style: italic; fill: var(--cp-book-rubric); }
+.as-chart-bar-line line { stroke: var(--cp-book-rubric); stroke-width: 1.25; stroke-dasharray: 5 3; }
+.as-chart-bar-line text { font-style: italic; fill: var(--cp-book-rubric); }
+.as-chart-hatch-line { stroke: var(--cp-book-rubric); stroke-width: 1.5; }
+.as-chart figcaption { margin-top: .4em; font-size: .88em; font-style: italic; color: var(--cp-book-muted); text-align: center; }
 .as-private { text-align: center; }
 .as-private, .as-note, .as-status { color: var(--cp-book-muted); font-size: .9em; }
 .as-status { min-height: 1.4em; margin: .5em 0 0 !important; }
@@ -199,3 +214,19 @@
   .as-private, .as-nav, .as-status, .as-actions { display: none; }
   .as-result, .as-skill { break-inside: avoid; }
 }
+
+.as-guide-count { margin: 0 0 .2em !important; font-variant-caps: all-small-caps; letter-spacing: .08em; color: var(--cp-book-muted); }
+.as-guide-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .2em 1.4em;
+  margin: 1.1em 0 .4em;
+  padding: .55em 0 0;
+  border-top: 1px solid var(--cp-book-hair);
+  list-style: none;
+  font-size: .92em;
+  color: var(--cp-book-muted);
+}
+.as-guide-steps li[aria-current] { color: var(--cp-book-rubric); font-style: italic; }
+.as-guide-steps .as-guide-done { text-decoration: line-through; text-decoration-color: var(--cp-book-rule); }
+.as-next { font-style: italic; margin-top: 1em !important; }

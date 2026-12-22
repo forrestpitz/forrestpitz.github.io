@@ -117,13 +117,14 @@ function changeRecord(id, update) {
   refreshProgress(id);
 }
 
-function progressBar(record) {
+function progressBar(record, id) {
   const meter = el("progress", { max: 1, value: 0, "aria-label": "Skills answered" });
   const label = el("span", { class: "as-progress-label" });
   const node = el("div", { class: "as-progress" }, label, meter);
   node.update = current => {
-    const total = skillsOf(workspace.baseline).length;
-    const answered = skillsOf(workspace.baseline).filter(skill => current.ratings[skill.id]).length;
+    const shown = shownSkills(current, id);
+    const total = shown.length;
+    const answered = shown.filter(skill => current.ratings[skill.id]).length;
     meter.max = total;
     meter.value = answered;
     label.textContent = `${answered} of ${total} skills answered`;
@@ -185,11 +186,111 @@ function navigate(next) {
 const managerOnly = new Set(["team", "baseline"]);
 const isManager = () => workspace.role === "manager";
 
+const guideKey = "ic.behavioral-skills.guide";
+let guideStep = 0;
+
+function guideDone(role) {
+  try {
+    return JSON.parse(localStorage.getItem(guideKey) ?? "{}")[role] === true;
+  } catch {
+    return false;
+  }
+}
+
+function setGuideDone(role, done) {
+  let state = {};
+  try {
+    state = JSON.parse(localStorage.getItem(guideKey) ?? "{}") ?? {};
+  } catch {}
+  state[role] = done;
+  localStorage.setItem(guideKey, JSON.stringify(state));
+}
+
+const guides = {
+  manager: [
+    {
+      title: "How this works for a manager",
+      body: ["This notebook helps your team see two things: the strengths each person should build from, and the skills that sit below the bar for their level.",
+        "Everything is rated on observed behavior, so conversations rest on examples rather than impressions."]
+    },
+    {
+      title: "Step 1: Set the baseline",
+      body: ["Start by naming your levels. Then, for each skill, choose the first level at which someone should be Learning, Practicing, and Proficient. Proficient means meeting the bar your organization needs, not being the best.",
+        "Export the baseline and give it to your team so everyone rates against the same expectations."],
+      action: ["Open the baseline", () => go("baseline")]
+    },
+    {
+      title: "Step 2: Assess",
+      body: ["Fill out your own assessment; the exercise is useful at any level. Then add each direct report and record what you have observed of their skills.",
+        "Each assessment shows only the skills expected at the person’s current level."],
+      action: ["Add a direct report", () => go("team")]
+    },
+    {
+      title: "Step 3: Compare and talk",
+      body: ["Ask each direct to export their self-assessment and send you the file. Import it on their page to see both views side by side.",
+        "Where you disagree, ask for examples: they may have strengths you haven’t seen, or be underrating ones you have."],
+      action: ["Begin with your own assessment", () => go("self")]
+    }
+  ],
+  ic: [
+    {
+      title: "Why fill this out",
+      body: ["This is a chance to reflect on how you work, and to prepare for a conversation with your leadership about where you can grow and which strengths to lean on to be most successful.",
+        "Proficient means meeting the bar your organization needs, not being the best. Most people are building toward it in some skills and well past it in others."]
+    },
+    {
+      title: "Step 1: Get your baseline",
+      body: ["Your manager should walk you through this process and give you a baseline file with your team’s levels and expectations. Import it under Files.",
+        "No file yet? The example baseline already loaded works for practice."],
+      action: ["Import a baseline", () => go("files")]
+    },
+    {
+      title: "Step 2: Assess yourself",
+      body: ["Choose your current level; you will see only the skills expected there. Rate each one by what you consistently do, and mark the few where you stand out."],
+      action: ["Start your assessment", () => go("self")]
+    },
+    {
+      title: "Step 3: Share it",
+      body: ["Review your results, then export your self-assessment and send the file to your manager before you talk.",
+        "Your entries stay in this browser until you export them."],
+      action: ["Start your assessment", () => go("self")]
+    }
+  ]
+};
+
+function go(next) {
+  setGuideDone(workspace.role, true);
+  guideStep = 0;
+  section = next;
+  tell("");
+  render(true);
+}
+
+function guideView() {
+  const steps = guides[workspace.role];
+  const step = steps[guideStep];
+  const last = guideStep === steps.length - 1;
+  return [
+    el("p", { class: "as-guide-count" }, `${guideStep + 1} of ${steps.length}`),
+    el("h2", { id: "as-panel-title", tabindex: "-1" }, step.title),
+    ...step.body.map(text => p(text)),
+    el("ol", { class: "as-guide-steps", "aria-label": "Walkthrough steps" }, steps.map((item, index) =>
+      el("li", { "aria-current": index === guideStep ? "step" : null, class: index < guideStep ? "as-guide-done" : null }, item.title))),
+    actions(
+      guideStep ? button("Back", () => { guideStep -= 1; render(true); }) : null,
+      last ? null : button("Next", () => { guideStep += 1; render(true); }),
+      step.action && (last || guideStep > 0) ? button(step.action[0], step.action[1]) : null,
+      button("Skip the walkthrough", () => go(section)))
+  ];
+}
+
 function roleChoice() {
   const pick = role => {
     change(next => { next.role = role; });
     if (role !== "manager" && managerOnly.has(section)) section = "self";
+    guideStep = 0;
     render(true);
+    tell("");
   };
   return [
     button("I am a manager", () => pick("manager"), { "aria-pressed": workspace.role === "manager" ? "true" : "false" }),
@@ -213,6 +314,12 @@ function render(focus = false) {
     return;
   }
   if (!isManager() && managerOnly.has(section)) section = "self";
+  if (!guideDone(workspace.role)) {
+    nav.hidden = true;
+    panel.replaceChildren(...guideView());
+    if (focus) panel.querySelector("h2").focus();
+    return;
+  }
   nav.hidden = false;
   nav.replaceChildren(...Object.entries(sections).filter(([key]) => isManager() || !managerOnly.has(key)).map(([key, label]) =>
     button(label, () => navigate(key), { "aria-current": key === section ? "page" : null })));
@@ -221,11 +328,21 @@ function render(focus = false) {
   if (focus) panel.querySelector("h2").focus();
 }
 
+// Direct-report assessments show only skills expected at the chosen level; self-assessments show every skill.
+function shownSkills(record, direct) {
+  const { baseline } = workspace;
+  if (!direct) return skillsOf(baseline);
+  return record.levelId ? skillsOf(baseline).filter(skill => expectedAt(baseline, skill, record.levelId) !== null) : [];
+}
+
 function levelControl(record, id) {
   const { levels } = workspace.baseline;
   const control = select([["", "Choose a level"], ...levels.map(level => [level.id, level.name])], record.levelId, levelId => {
     changeRecord(id, target => { target.levelId = levelId; });
-  });
+    if (!id) return;
+    render();
+    panel.querySelector(".as-level-picker")?.focus();
+  }, { class: "as-level-picker" });
   return field("Current level", control);
 }
 
@@ -264,7 +381,9 @@ function ratingCard(skill, record, id) {
   const standout = el("input", { type: "checkbox", disabled: !answer?.[0] });
   standout.checked = answer?.[1] === true;
   const getAnswer = target => target.ratings[skill.id];
-  const rating = select([["", "Unanswered"], [0, "Not yet"], ...choices(workspace.baseline)], answer?.[0] ?? "", value => {
+  const notYet = !id || answer?.[0] === 0 ? [[0, "Not yet"]] : [];
+  const options = [["", "Unanswered"], ...notYet, ...choices(workspace.baseline)];
+  const rating = select(options, answer?.[0] ?? "", value => {
     changeRecord(id, target => {
       if (value === "") delete target.ratings[skill.id];
       else target.ratings[skill.id] = Number(value) && getAnswer(target)?.[1] ? [Number(value), true] : [Number(value)];
@@ -292,10 +411,18 @@ function ratingCard(skill, record, id) {
 }
 
 function questionnaire(record, id) {
+  const shown = new Set(shownSkills(record, id).map(skill => skill.id));
+  const person = el("div", { class: "as-person" }, nameControl(record, id), levelControl(record, id));
+  if (id && !record.levelId) {
+    return [person, p("Choose their current level to see the skills expected at that level.", "as-next")];
+  }
   return [
-    el("div", { class: "as-person" }, nameControl(record, id), levelControl(record, id)),
-    progressBar(record),
-    ...workspace.baseline.categories.filter(category => category.skills.length).map((category, categoryIndex) =>
+    person,
+    id ? small(`Only the ${shown.size} skills expected at this level are shown. Ratings for other skills are kept if you change the level.`) : null,
+    progressBar(record, id),
+    ...workspace.baseline.categories
+      .map(category => ({ ...category, skills: category.skills.filter(skill => shown.has(skill.id)) }))
+      .filter(category => category.skills.length).map((category, categoryIndex) =>
       el("section", { class: "as-category" }, el("h3", {}, category.name),
         skillGroups(category).flatMap(([group, skills], groupIndex) => {
           const cards = skills.map(skill => ratingCard(skill, record, id));
@@ -308,11 +435,12 @@ function questionnaire(record, id) {
 async function exportAssessment() {
   const { self, baseline } = workspace;
   const level = baseline.levels.find(item => item.id === self.levelId);
-  if (!self.name || !level || !Object.keys(self.ratings).length) {
+  const ratings = self.ratings;
+  if (!self.name || !level || !Object.keys(ratings).length) {
     throw new Error("Enter your name, select your level, and rate at least one skill before exporting.");
   }
   download("assessment", {
-    name: self.name, level: { id: level.id, name: level.name }, ratings: self.ratings,
+    name: self.name, level: { id: level.id, name: level.name }, ratings,
     baseline: await fingerprint(baseline), date: new Date().toISOString()
   }, "self-assessment");
 }
@@ -325,10 +453,10 @@ function selfView() {
   ];
 }
 
-function resultSections(record) {
+function resultSections(record, direct = false) {
   const { baseline } = workspace;
   const level = baseline.levels.find(item => item.id === record.levelId);
-  const skills = skillsOf(baseline);
+  const skills = shownSkills(record, direct);
   const rows = skills.map(skill => ({
     skill, answer: record.ratings[skill.id], expected: expectedAt(baseline, skill, record.levelId)
   }));
@@ -453,7 +581,9 @@ function comparison(direct) {
     mismatch,
     unmatched ? small(`${unmatched} imported ${unmatched === 1 ? "rating has" : "ratings have"} no matching skill in this baseline.`) : null,
     table("Self and manager ratings by skill", ["Skill", "Expectation", "Self", "Manager", "Difference"],
-      baseline.categories.filter(category => category.skills.length).flatMap(category => [
+      baseline.categories
+        .map(category => ({ ...category, skills: category.skills.filter(skill => !level || expectedAt(baseline, skill, level.id) !== null) }))
+        .filter(category => category.skills.length).flatMap(category => [
         el("tr", { class: "as-table-group" }, el("th", { colspan: "5" }, category.name)),
         ...category.skills.map(skill => reviewRow(skill, direct, level))
       ]), "as-comparison"),
@@ -489,7 +619,7 @@ function directView() {
         })
       ),
       ...(teamView === "comparison" ? comparison(direct) : teamView === "results"
-        ? [el("h3", {}, "Manager results"), ...resultSections(direct.record)].filter(Boolean)
+        ? [el("h3", {}, "Manager results"), ...resultSections(direct.record, true)].filter(Boolean)
         : questionnaire(direct.record, direct.id))
     ] : [])
   ];
@@ -753,7 +883,11 @@ function filesView() {
     el("h3", {}, "Your role"),
     p(isManager() ? "Manager: baseline editing and direct reports are shown." :
       "Individual contributor: direct reports and baseline editing are hidden."),
-    actions(...roleChoice()),
+    actions(...roleChoice(), button("Show the walkthrough", () => {
+      setGuideDone(workspace.role, false);
+      guideStep = 0;
+      render(true);
+    })),
     el("h3", {}, "Baseline"),
     p(isManager() ? "Share only levels, skills, descriptors, and expectations. Importing one resets local questionnaire answers."
       : "Import the baseline file your manager shared with you. Importing one resets your questionnaire answers."),
