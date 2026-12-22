@@ -1,65 +1,68 @@
 ---
-layout: default
-panel_includes:
-  - toc
+layout: book
 ---
+{%- assign cb = site.data.career_basics -%}
+{%- assign is_chapter = false -%}
+{%- if page.collection == 'posts' -%}{%- assign is_chapter = true -%}{%- endif -%}
+<article class="chapter">
+  <header class="ch-head">
+    {%- if is_chapter %}
+    <p class="kicker"><a href="{{ '/projects/career-basics/' | relative_url }}">{{ cb.title }}</a></p>
+    {%- endif %}
+    <h1 class="title">{{ page.title }}</h1>
+  </header>
 
-{% include assets-origin.html %}
+  <div class="prose">
+    {{ content }}
+  </div>
 
-<div class="row">
+  {%- if is_chapter %}
+  {%- assign prev_slug = nil -%}
+  {%- assign next_slug = nil -%}
+  {%- for s in cb.order -%}
+    {%- if s == page.slug -%}
+      {%- assign i_prev = forloop.index0 | minus: 1 -%}
+      {%- assign i_next = forloop.index0 | plus: 1 -%}
+      {%- if i_prev >= 0 -%}{%- assign prev_slug = cb.order[i_prev] -%}{%- endif -%}
+      {%- assign next_slug = cb.order[i_next] -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- assign prev_post = site.posts | where: "slug", prev_slug | first -%}
+  {%- assign next_post = site.posts | where: "slug", next_slug | first %}
+  <nav class="pager" aria-label="Chapters">
+    <span class="pager-prev">{% if prev_post %}<a href="{{ prev_post.url | relative_url }}"><span class="pager-k">Previous</span>{{ prev_post.title }}</a>{% endif %}</span>
+    <span class="pager-toc"><a href="{{ '/projects/career-basics/' | relative_url }}">Contents</a></span>
+    <span class="pager-next">{% if next_post %}<a href="{{ next_post.url | relative_url }}"><span class="pager-k">Next</span>{{ next_post.title }}</a>{% endif %}</span>
+  </nav>
+  {%- endif %}
+</article>
 
-    <!-- core -->
-    <div id="core-wrapper" class="col-12 col-lg-11 col-xl-9 pr-xl-4">
-        <div class="post pl-1 pr-1 pl-md-2 pr-md-2">
-
-            {% capture _content %}
-            {% if layout.refactor or page.layout == 'page' %}
-            {% include refactor-content.html content=content %}
-            {% else %}
-            {{ content }}
-            {% endif %}
-            {% endcapture %}
-
-            {% if page.layout == 'page' or page.collection == 'tabs' %}
-            {% assign tab_key = page.title | downcase %}
-            {% assign title = site.data.locales[site.lang].tabs[tab_key] | default: page.title %}
-            <h1 class="dynamic-title">
-                {{ title }}
-            </h1>
-            <div class="post-content">
-                {{ _content }}
-            </div>
-            {% else %}
-            {{ _content }}
-            {% endif %}
-
-        </div>
-    </div> <!-- #core-wrapper -->
-
-    <!-- panel -->
-    <div id="panel-wrapper" class="col-xl-3 pl-2 text-muted">
-
-        <div class="access">
-            {% include update-list.html %}
-            {% include trending-tags.html %}
-        </div>
-
-        {% for _include in layout.panel_includes %}
-        {% assign _include_path = _include | append: '.html' %}
-        {% include {{ _include_path }} %}
-        {% endfor %}
-    </div>
-
-</div>
-
-<!-- tail -->
-{% if layout.tail_includes %}
-<div class="row">
-    <div id="tail-wrapper" class="col-12 col-lg-11 col-xl-9 pl-3 pr-3 pr-xl-4 mt-5">
-        {% for _include in layout.tail_includes %}
-        {% assign _include_path = _include | append: '.html' %}
-        {% include {{ _include_path }} %}
-        {% endfor %}
-    </div>
-</div>
-{% endif %}
+{%- if content contains 'language-mermaid' %}
+<script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+  const blocks = document.querySelectorAll("div.language-mermaid, pre > code.language-mermaid");
+  blocks.forEach((el) => {
+    const box = el.matches("div") ? el : el.parentElement;
+    const src = (box.querySelector("td.rouge-code pre") || box.querySelector("code") || box).textContent;
+    const fig = document.createElement("div");
+    fig.className = "mermaid";
+    fig.textContent = src;
+    box.replaceWith(fig);
+  });
+  mermaid.initialize({
+    startOnLoad: false,
+    securityLevel: "loose",
+    theme: "base",
+    themeVariables: {
+      fontFamily: '"EB Garamond", Garamond, Georgia, serif',
+      fontSize: "17px",
+      primaryColor: "#f7f0de",
+      primaryBorderColor: "#2a2119",
+      primaryTextColor: "#2a2119",
+      lineColor: "#5b4f43",
+      background: "#f3ead6"
+    }
+  });
+  await mermaid.run({ querySelector: ".mermaid" });
+</script>
+{%- endif %}

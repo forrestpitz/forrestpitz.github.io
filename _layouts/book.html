@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% seo %}
+  <link rel="icon" href="{{ '/assets/img/favicons/favicon.ico' | relative_url }}">
+  <link rel="apple-touch-icon" href="{{ '/assets/img/favicons/apple-touch-icon.png' | relative_url }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..600;1,400..600&family=IM+Fell+English:ital@0;1&display=swap">
+  <link rel="stylesheet" href="{{ '/assets/css/book.css' | relative_url }}">
+</head>
+<body class="{{ page.body_class }}">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="sheet">
+    <header class="masthead">
+      <a class="mast-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+      <nav class="mast-nav" aria-label="Primary">
+        <a href="{{ '/tools/' | relative_url }}"{% if page.url contains '/tools/' %} aria-current="page"{% endif %}>Tools</a>
+        <a href="{{ '/projects/' | relative_url }}"{% if page.url contains '/projects/' or page.collection == 'posts' %} aria-current="page"{% endif %}>Projects</a>
+        <a href="{{ site.substack }}">Writing</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      {{ content }}
+    </main>
+
+    <footer class="colophon">
+      <p class="colo-credit">Frontispiece: <em>The George Peabody Library, Baltimore.</em> Photograph by Carol&nbsp;M.&nbsp;Highsmith, Library of Congress.</p>
+      <p class="colo-link"><a href="{{ site.linkedin }}">LinkedIn</a></p>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,55 @@
+# Table of contents for Career Basics. Slugs are post file names without the date.
+title: Career Basics
+dek: A practical handbook for knowledge workers on managing information, conducting yourself well, and communicating clearly.
+
+parts:
+  - name: Front Matter
+    chapters:
+      - slug: intro
+        unnumbered: true
+  - name: Part One · The Information Framework
+    chapters:
+      - slug: info-framework
+      - slug: capture
+        subs: [readabook, email, notetaking]
+      - slug: process
+        subs: [tasksystems, timesystems, referencesystems]
+      - slug: relate
+      - slug: create
+  - name: Part Two · Professional Behavior
+    chapters:
+      - slug: professionalbehavior
+        subs: [relationships]
+  - name: Part Three · Communication
+    chapters:
+      - slug: communication
+        subs: [communicationstyles, difficultconversations, effective-communication, meetings, presentations, externalteams]
+  - name: Back Matter
+    chapters:
+      - slug: resources
+        unnumbered: true
+
+# Reading order used for the previous / next links at the foot of each chapter.
+order:
+  - intro
+  - info-framework
+  - capture
+  - readabook
+  - email
+  - notetaking
+  - process
+  - tasksystems
+  - timesystems
+  - referencesystems
+  - relate
+  - create
+  - professionalbehavior
+  - relationships
+  - communication
+  - communicationstyles
+  - difficultconversations
+  - effective-communication
+  - meetings
+  - presentations
+  - externalteams
+  - resources

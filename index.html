@@ -1,4 +1,40 @@
 ---
-layout: home
-# Index page
+layout: book
+body_class: home
 ---
+<div class="intro">
+  <figure class="plate">
+    <img src="{{ '/assets/img/headshot.jpg' | relative_url }}" alt="Portrait of Forrest Pitz" width="720" height="720">
+    <figcaption><span class="plate-name">Forrest Pitz</span></figcaption>
+  </figure>
+
+  <div class="intro-text">
+    <p class="kicker">Being an Introduction to</p>
+    <h1 class="title">Forrest Pitz</h1>
+    <div class="prose">
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+      <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.</p>
+      <p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit.</p>
+    </div>
+  </div>
+</div>
+
+<p class="ornament" aria-hidden="true">⁂</p>
+
+<section class="contents" aria-labelledby="contents-h">
+  <h2 id="contents-h" class="kicker">Contents</h2>
+  <ol class="toc-list">
+    <li class="toc-item">
+      <a class="toc-link" href="{{ '/tools/' | relative_url }}"><span class="toc-num">I</span><span class="toc-name">Tools</span></a>
+      <p class="toc-sum">Instruments for working with ideas. <em>In preparation.</em></p>
+    </li>
+    <li class="toc-item">
+      <a class="toc-link" href="{{ '/projects/' | relative_url }}"><span class="toc-num">II</span><span class="toc-name">Projects</span></a>
+      <p class="toc-sum">Public works, built with the garage door open, beginning with <em>Career Basics</em>.</p>
+    </li>
+    <li class="toc-item">
+      <a class="toc-link" href="{{ site.substack }}"><span class="toc-num">III</span><span class="toc-name">Writing</span></a>
+      <p class="toc-sum">Essays and dispatches, published on Substack.</p>
+    </li>
+  </ol>
+</section>

@@ -1,0 +1,41 @@
+---
+layout: book
+title: Career Basics
+permalink: /projects/career-basics/
+---
+{%- assign cb = site.data.career_basics -%}
+<header class="ch-head">
+  <p class="kicker"><a href="{{ '/projects/' | relative_url }}">Projects</a></p>
+  <h1 class="title">{{ cb.title }}</h1>
+  <p class="dek">{{ cb.dek }}</p>
+</header>
+
+<section class="contents" aria-labelledby="contents-h">
+  <h2 id="contents-h" class="kicker">Contents</h2>
+  {%- assign n = 0 -%}
+  {%- for part in cb.parts %}
+  <h3 class="part-name">{{ part.name }}</h3>
+  <ol class="toc-list">
+    {%- for ch in part.chapters -%}
+    {%- assign post = site.posts | where: "slug", ch.slug | first -%}
+    {%- if post %}
+    <li class="toc-item">
+      <a class="toc-link" href="{{ post.url | relative_url }}">
+        {%- unless ch.unnumbered -%}{%- assign n = n | plus: 1 -%}<span class="toc-num">{{ n }}</span>{%- endunless -%}
+        <span class="toc-name">{{ post.title }}</span></a>
+      {%- if ch.subs %}
+      <ul class="toc-subs">
+        {%- for s in ch.subs -%}
+        {%- assign sp = site.posts | where: "slug", s | first -%}
+        {%- if sp %}
+        <li><a href="{{ sp.url | relative_url }}">{{ sp.title }}</a></li>
+        {%- endif -%}
+        {%- endfor %}
+      </ul>
+      {%- endif %}
+    </li>
+    {%- endif -%}
+    {%- endfor %}
+  </ol>
+  {%- endfor %}
+</section>
