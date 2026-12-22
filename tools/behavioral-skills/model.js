@@ -37,6 +37,23 @@ export function skillsOf(baseline) {
   return baseline.categories.flatMap(category => category.skills);
 }
 
+// Older baselines stored a rating per level; keep the first level reaching each rating.
+function startsFromLegacy(levels, expectations, name) {
+  const starts = [null, null, null];
+  let current = 0;
+  for (const level of levels) {
+    const value = expectations[level.id];
+    if (value !== undefined) {
+      requireValue([1, 2, 3].includes(value), `Invalid expectation for ${name}.`);
+      current = Math.max(current, value);
+    }
+    for (let rating = 1; rating <= current; rating++) starts[rating - 1] ??= level.id;
+  }
+  requireValue(Object.keys(expectations).every(key => levels.some(level => level.id === key)),
+    `Invalid expectation for ${name}.`);
+  return starts;
+}
+
 export function readBaseline(raw) {
   object(raw, "Baseline");
   const labels = list(raw.labels, "Rating labels").map(label => text(label, "Rating label"));
@@ -62,17 +79,23 @@ export function readBaseline(raw) {
         const descriptions = list(skill.descriptions, "Behavior descriptors")
           .map(description => text(description, `Behavior descriptor for ${name}`, true));
         requireValue(descriptions.length === 3, `Provide three descriptor fields for ${name}.`);
-        const expectations = Object.fromEntries(
-          Object.entries(object(skill.expectations, `Expectations for ${name}`)).map(([key, value]) => {
-            requireValue(levelIds.has(key) && [1, 2, 3].includes(value), `Invalid expectation for ${name}.`);
-            return [key, value];
-          })
-        );
+        const starts = skill.starts === undefined && skill.expectations !== undefined
+          ? startsFromLegacy(levels, object(skill.expectations, `Expectations for ${name}`), name)
+          : list(skill.starts, `Expected levels for ${name}`);
+        requireValue(starts.length === 3, `Provide three expected levels for ${name}.`);
+        let previous = -1;
+        for (const [index, levelId] of starts.entries()) {
+          if (levelId === null) continue;
+          requireValue(levelIds.has(levelId), `Unknown expected level for ${name}.`);
+          const position = levels.findIndex(level => level.id === levelId);
+          requireValue(position >= previous,
+            `For ${name}, ${labels[index]} cannot be expected at an earlier level than a lower rating.`);
+          previous = position;
+        }
         return {
           id: id(skill.id), name,
           group: text(skill.group ?? "", `Secondary group for ${name}`, true),
-          description: text(skill.description ?? "", `Description for ${name}`, true),
-          descriptions, expectations
+          descriptions, starts
         };
       })
     };
@@ -86,12 +109,13 @@ export function readBaseline(raw) {
 }
 
 export function expectedAt(baseline, skill, levelId) {
+  const position = baseline.levels.findIndex(level => level.id === levelId);
+  if (position < 0) return null;
   let expectation = null;
-  for (const level of baseline.levels) {
-    expectation = skill.expectations[level.id] ?? expectation;
-    if (level.id === levelId) return expectation;
-  }
-  return null;
+  skill.starts.forEach((start, index) => {
+    if (start !== null && baseline.levels.findIndex(level => level.id === start) <= position) expectation = index + 1;
+  });
+  return expectation;
 }
 
 export function resultFor(answer, expectation) {
@@ -157,8 +181,11 @@ export function readAssessment(raw) {
   };
 }
 
+export const roles = ["manager", "ic"];
+
 export function readWorkspace(raw) {
   object(raw, "Workspace");
+  requireValue(raw.role === undefined || raw.role === null || roles.includes(raw.role), "Invalid role.");
   const baseline = readBaseline(raw.baseline);
   const self = readRecord(raw.self, baseline);
   const directs = list(raw.directs, "Direct reports").map(direct => {
@@ -170,7 +197,7 @@ export function readWorkspace(raw) {
     };
   });
   unique(directs.map(direct => direct.id), "Direct report IDs");
-  return { baseline, self, directs };
+  return { role: raw.role ?? null, baseline, self, directs };
 }
 
 export function reconcileRecord(record, baseline, reset = false) {

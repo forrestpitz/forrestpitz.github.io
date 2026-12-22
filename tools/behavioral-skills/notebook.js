@@ -114,6 +114,26 @@ function change(update) {
 
 function changeRecord(id, update) {
   change(next => update(id ? next.directs.find(direct => direct.id === id).record : next.self));
+  refreshProgress(id);
+}
+
+function progressBar(record) {
+  const meter = el("progress", { max: 1, value: 0, "aria-label": "Skills answered" });
+  const label = el("span", { class: "as-progress-label" });
+  const node = el("div", { class: "as-progress" }, label, meter);
+  node.update = current => {
+    const total = skillsOf(workspace.baseline).length;
+    const answered = skillsOf(workspace.baseline).filter(skill => current.ratings[skill.id]).length;
+    meter.max = total;
+    meter.value = answered;
+    label.textContent = `${answered} of ${total} skills answered`;
+  };
+  node.update(record);
+  return node;
+}
+
+function refreshProgress(id) {
+  panel.querySelector(".as-progress")?.update(id ? currentDirect().record : workspace.self);
 }
 
 function download(kind, data, name) {
@@ -162,9 +182,39 @@ function navigate(next) {
   render(true);
 }
 
+const managerOnly = new Set(["team", "baseline"]);
+const isManager = () => workspace.role === "manager";
+
+function roleChoice() {
+  const pick = role => {
+    change(next => { next.role = role; });
+    if (role !== "manager" && managerOnly.has(section)) section = "self";
+    render(true);
+  };
+  return [
+    button("I am a manager", () => pick("manager"), { "aria-pressed": workspace.role === "manager" ? "true" : "false" }),
+    button("I am an individual contributor", () => pick("ic"), { "aria-pressed": workspace.role === "ic" ? "true" : "false" })
+  ];
+}
+
+function roleView() {
+  return [
+    ...heading("Before you begin", "Are you using this notebook as a manager or as an individual contributor? You can change this later under Files."),
+    small("Managers can edit the baseline, keep assessments for direct reports, and compare them with self-assessments. Individual contributors load the baseline from their manager, assess themselves, and export the result."),
+    actions(...roleChoice())
+  ];
+}
+
 function render(focus = false) {
+  if (!workspace.role) {
+    nav.hidden = true;
+    panel.replaceChildren(...roleView());
+    if (focus) panel.querySelector("h2").focus();
+    return;
+  }
+  if (!isManager() && managerOnly.has(section)) section = "self";
   nav.hidden = false;
-  nav.replaceChildren(...Object.entries(sections).map(([key, label]) =>
+  nav.replaceChildren(...Object.entries(sections).filter(([key]) => isManager() || !managerOnly.has(key)).map(([key, label]) =>
     button(label, () => navigate(key), { "aria-current": key === section ? "page" : null })));
   const views = { self: selfView, results: resultsView, team: directView, baseline: baselineView, files: filesView };
   panel.replaceChildren(...views[section]());
@@ -236,7 +286,6 @@ function ratingCard(skill, record, id) {
   const descriptors = workspace.baseline.labels.flatMap((label, index) => skill.descriptions[index]
     ? [el("dt", {}, label), el("dd", {}, skill.descriptions[index])] : []);
   return el("fieldset", { class: "as-skill" }, el("legend", {}, skill.name),
-    skill.description ? small(skill.description) : null,
     descriptors.length ? el("dl", { class: "as-descriptors" }, descriptors) : null,
     el("div", { class: "as-rating" }, field("Rating", rating),
       el("label", { class: "as-check" }, standout, "Standout strength")));
@@ -245,6 +294,7 @@ function ratingCard(skill, record, id) {
 function questionnaire(record, id) {
   return [
     el("div", { class: "as-person" }, nameControl(record, id), levelControl(record, id)),
+    progressBar(record),
     ...workspace.baseline.categories.filter(category => category.skills.length).map((category, categoryIndex) =>
       el("section", { class: "as-category" }, el("h3", {}, category.name),
         skillGroups(category).flatMap(([group, skills], groupIndex) => {
@@ -446,6 +496,7 @@ function directView() {
 }
 
 const vagueWords = /\b(?:professionalism|attitude|good|great|passion)\b/i;
+const startsRefreshers = new Set();
 const dirty = () => { draftDirty = true; };
 
 function draftField(label, value, update, attrs) {
@@ -478,34 +529,79 @@ function levelEditor(level, index) {
   return el("div", { class: "as-level-edit" }, draftField(`Level ${index + 1} name`, level.name, name => {
     level.name = name;
     panel.querySelectorAll(`[data-level="${level.id}"]`).forEach(node => {
-      node.textContent = name.trim() || `Level ${index + 1}`;
+      node.textContent = name.trim() || "Unnamed level";
     });
+    startsRefreshers.forEach(refresh => refresh());
   }, { id: focus }),
   actions(...moveButtons(draft.levels, index, level.name || "level", focus),
     button("Remove level", () => {
       draft.levels.splice(index, 1);
-      for (const skill of skillsOf(draft)) delete skill.expectations[level.id];
+      for (const skill of skillsOf(draft)) skill.starts = skill.starts.map(start => start === level.id ? null : start);
       dirty();
       redrawEditor("as-levels-title");
     }, { disabled: draft.levels.length === 1, "aria-label": `Remove level ${level.name}` })));
 }
 
+function levelName(levelId) {
+  const index = draft.levels.findIndex(level => level.id === levelId);
+  return draft.levels[index].name.trim() || `Level ${index + 1}`;
+}
+
+function startsSummary(skill) {
+  const parts = skill.starts.flatMap((start, index) => start === null ? []
+    : [`${draft.labels[index] || `Rating ${index + 1}`} ${levelName(start)}`]);
+  return parts.length ? parts.join(" · ") : "Not expected at any level";
+}
+
+function startsProblem(skill) {
+  const positions = skill.starts.map(start => draft.levels.findIndex(level => level.id === start));
+  for (let index = 1; index < 3; index++) {
+    const earlier = positions.slice(0, index).filter(position => position >= 0);
+    if (positions[index] >= 0 && earlier.some(position => position > positions[index])) {
+      return `${draft.labels[index] || `Rating ${index + 1}`} cannot start at an earlier level than a lower rating.`;
+    }
+  }
+  return "";
+}
+
+function startsEditor(skill, refresh) {
+  const options = [["", "Not expected"], ...draft.levels.map(level => [level.id, level.name.trim() || "Unnamed level"])];
+  return el("div", { class: "as-starts" }, draft.labels.map((label, index) => {
+    const control = select(options, skill.starts[index] ?? "", value => {
+      skill.starts[index] = value || null;
+      dirty();
+      refresh();
+    });
+    control.querySelectorAll("option[value]:not([value=''])").forEach(option => { option.dataset.level = option.value; });
+    return el("label", { class: "as-field" },
+      el("span", {}, "First expected as ", el("span", { "data-rating-label": index }, label || `Rating ${index + 1}`)), control);
+  }));
+}
+
 function skillEditor(category, skill, index) {
   const summaryId = `edit-${skill.id}`;
-  const summary = el("summary", { id: summaryId }, skill.name || "New skill");
+  const title = el("span", {}, skill.name || "New skill");
+  const timing = el("span", { class: "as-note as-starts-summary" });
+  const summary = el("summary", { id: summaryId }, title, timing);
+  const order = p("", "as-note as-error");
+  order.setAttribute("role", "status");
+  const refresh = () => {
+    timing.textContent = ` — ${startsSummary(skill)}`;
+    order.textContent = startsProblem(skill);
+  };
+  refresh();
+  startsRefreshers.add(refresh);
   const warning = p("", "as-note as-error");
   warning.setAttribute("role", "status");
   function warn() {
-    const match = vagueWords.exec([skill.name, skill.description, ...skill.descriptions].join(" "));
+    const match = vagueWords.exec([skill.name, ...skill.descriptions].join(" "));
     warning.textContent = match ? `“${match[0]}” can be hard to observe. Describe what someone actually does or produces.` : "";
   }
   warn();
   return el("details", { class: "as-editor-skill", id: `details-${skill.id}` }, summary,
     draftField("Skill name", skill.name, value => {
       skill.name = value;
-      summary.textContent = value.trim() || "New skill";
-      const label = panel.querySelector(`[data-skill="${skill.id}"]`);
-      label.textContent = summary.textContent;
+      title.textContent = value.trim() || "New skill";
       warn();
     }),
     field("Category", select(draft.categories.map(item => [item.id, item.name || "New category"]), category.id, value => {
@@ -516,7 +612,6 @@ function skillEditor(category, skill, index) {
       redrawEditor(summaryId);
     })),
     draftField("Secondary group (optional)", skill.group, value => { skill.group = value; }),
-    draftField("Description (optional)", skill.description, value => { skill.description = value; warn(); }, { multiline: true }),
     ...draft.labels.map((label, index) => el("label", { class: "as-field" },
       el("span", { "data-rating-label": index }, label || `Rating ${index + 1}`),
       input(skill.descriptions[index], value => {
@@ -525,6 +620,8 @@ function skillEditor(category, skill, index) {
         warn();
       }, { multiline: true }))),
     warning,
+    startsEditor(skill, refresh),
+    order,
     actions(...moveButtons(category.skills, index, skill.name || "skill", summaryId),
       button("Remove skill", () => {
         category.skills.splice(index, 1);
@@ -551,23 +648,12 @@ function categoryEditor(category, index) {
     ...category.skills.map((skill, i) => skillEditor(category, skill, i)),
     button("Add skill", () => {
       const id = newId();
-      category.skills.push({ id, name: "", group: "", description: "", descriptions: ["", "", ""], expectations: {} });
+      category.skills.push({ id, name: "", group: "", descriptions: ["", "", ""], starts: [null, null, null] });
       dirty();
       redrawEditor(`edit-${id}`);
       document.getElementById(`details-${id}`).open = true;
       document.getElementById(`details-${id}`).querySelector("input").focus();
     }));
-}
-
-function expectationGrid() {
-  return table("Expectation grid", ["Skill", ...draft.levels.map(level => el("span", { "data-level": level.id }, level.name))],
-    skillsOf(draft).map(skill => el("tr", {},
-      el("th", { scope: "row", id: `row-${skill.id}`, "data-skill": skill.id }, skill.name || "New skill"),
-      draft.levels.map(level => el("td", {}, select([["", "Blank"], ...choices(draft)], skill.expectations[level.id] ?? "", value => {
-        if (value === "") delete skill.expectations[level.id];
-        else skill.expectations[level.id] = Number(value);
-        dirty();
-      }, { "aria-labelledby": `row-${skill.id} column-${level.id}` }))))), "as-grid");
 }
 
 function replaceBaseline(baseline, reset) {
@@ -590,8 +676,7 @@ function importBaseline(raw) {
 
 function baselineView() {
   draft ??= structuredClone(workspace.baseline);
-  const grid = expectationGrid();
-  grid.querySelectorAll("thead th:not(:first-child)").forEach((column, index) => { column.id = `column-${draft.levels[index].id}`; });
+  startsRefreshers.clear();
   const save = button("Save baseline", () => {
     const baseline = readBaseline(draft);
     const prior = workspace.baseline;
@@ -617,15 +702,16 @@ function baselineView() {
         draftDirty = false;
         tell("Unsaved edits discarded.");
         render(true);
-      }), button("Go to expectation grid", () => grid.focus())),
+      })),
     el("h3", {}, "Rating labels"),
     small("Not yet is always available to assessors. The third rating means sufficient proficiency, not exceptional performance."),
     el("div", { class: "as-labels" }, draft.labels.map((value, index) =>
       draftField(`Rating ${index + 1}`, value, label => {
         draft.labels[index] = label;
-        for (const labelNode of panel.querySelectorAll(`.as-grid option[value="${index + 1}"], [data-rating-label="${index}"]`)) {
+        for (const labelNode of panel.querySelectorAll(`[data-rating-label="${index}"]`)) {
           labelNode.textContent = label.trim() || `Rating ${index + 1}`;
         }
+        startsRefreshers.forEach(refresh => refresh());
       }))),
     el("h3", { id: "as-levels-title", tabindex: "-1" }, "Levels"),
     ...draft.levels.map(levelEditor),
@@ -636,7 +722,7 @@ function baselineView() {
       redrawEditor(`edit-${id}`);
     }),
     el("h3", { id: "as-categories-title", tabindex: "-1" }, "Categories and skills"),
-    small("Open a skill to edit its descriptors or secondary group. Rename or move the skill without losing its assessment history."),
+    small("Open a skill to edit its descriptors, secondary group, and the first level at which each rating is expected. Below the first expected level the skill is not expected; each rating carries forward to every later level. Rename or move a skill without losing its assessment history."),
     ...draft.categories.map(categoryEditor),
     button("Add category", () => {
       const id = newId();
@@ -644,9 +730,6 @@ function baselineView() {
       dirty();
       redrawEditor(`category-${id}`);
     }),
-    el("h3", {}, "Expectation grid"),
-    p("A blank before the first rating means not expected. A blank after a rating carries the most recent expectation forward. Scroll the grid sideways if needed."),
-    grid,
     actions(button("Save baseline", () => save.click()), exportSaved())
   ];
 }
@@ -667,15 +750,21 @@ function restoreWorkspace(raw) {
 function filesView() {
   return [
     ...heading("Files", "Choose the smallest file that contains what you want to share. Anyone with a copy can read the JSON."),
+    el("h3", {}, "Your role"),
+    p(isManager() ? "Manager: baseline editing and direct reports are shown." :
+      "Individual contributor: direct reports and baseline editing are hidden."),
+    actions(...roleChoice()),
     el("h3", {}, "Baseline"),
-    p("Share only levels, skills, descriptors, and expectations. Importing one resets local questionnaire answers."),
-    actions(button("Export baseline", () => download("baseline", workspace.baseline, "skills-baseline")),
+    p(isManager() ? "Share only levels, skills, descriptors, and expectations. Importing one resets local questionnaire answers."
+      : "Import the baseline file your manager shared with you. Importing one resets your questionnaire answers."),
+    actions(isManager() ? button("Export baseline", () => download("baseline", workspace.baseline, "skills-baseline")) : null,
       button("Import baseline", () => chooseFile("baseline", importBaseline))),
     el("h3", {}, "Self-assessment"),
     p("Share your name, level, ratings, standout flags, and baseline fingerprint. Managers import this from the selected person’s Direct reports view."),
     actions(button("Export self-assessment", exportAssessment)),
     el("h3", {}, "Workspace backup"),
-    p("Keep everything, including names and assessments of direct reports. Store this file privately. Restoring it replaces the entire local workspace."),
+    p(isManager() ? "Keep everything, including names and assessments of direct reports. Store this file privately. Restoring it replaces the entire local workspace."
+      : "Keep everything in this notebook. Store this file privately. Restoring it replaces the entire local workspace."),
     actions(button("Export workspace backup", () => download("workspace", workspace, "skills-workspace")),
       button("Restore workspace backup", () => chooseFile("workspace", restoreWorkspace)))
   ];
@@ -689,7 +778,7 @@ async function initialize() {
     const response = await fetch(new URL("./example-baseline.json", import.meta.url));
     if (!response.ok) throw new Error(`Could not load the default baseline (${response.status}).`);
     const baseline = readBaseline(unwrap(await response.json(), "baseline"));
-    persist({ baseline, self: emptyRecord(), directs: [] });
+    persist({ role: null, baseline, self: emptyRecord(), directs: [] });
   }
   tell("");
   render();

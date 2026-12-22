@@ -140,14 +140,44 @@
 .as-editor-skill { border-top: 1px solid var(--cp-book-hair); padding: .35em 0; }
 .assessment summary { cursor: pointer; }
 .as-editor-skill .as-actions { margin-bottom: .15em; }
+.as-starts-summary { font-style: italic; }
+.as-starts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11em), 1fr));
+  gap: .25em 1em;
+  margin-top: .35em;
+}
+
+.as-progress {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: .4em 1em;
+  flex-wrap: wrap;
+  margin: .6em 0 0;
+  padding: .45em 0;
+  background: var(--cp-book-paper);
+  border-bottom: 1px solid var(--cp-book-hair);
+}
+.as-progress-label { font-variant-caps: all-small-caps; letter-spacing: .06em; color: var(--cp-book-muted); }
+.as-progress progress {
+  flex: 1 1 10em;
+  height: .45em;
+  appearance: none;
+  border: 1px solid var(--cp-book-rule);
+  background: transparent;
+}
+.as-progress progress::-webkit-progress-bar { background: transparent; }
+.as-progress progress::-webkit-progress-value { background: var(--cp-book-rubric); }
+.as-progress progress::-moz-progress-bar { background: var(--cp-book-rubric); }
 .as-table { max-width: 100%; overflow-x: auto; margin: .6em 0 1em; }
 .as-table table { width: 100%; border-collapse: collapse; font-size: .92em; }
 .as-table th, .as-table td { border-bottom: 1px solid var(--cp-book-hair); padding: .4em .5em; text-align: left; vertical-align: top; }
 .as-table thead th { border-bottom-color: var(--cp-book-rule); font-variant-caps: all-small-caps; letter-spacing: .06em; }
 .as-table th[scope="row"] { font-weight: 600; }
 .as-table-group th { font-style: italic; color: var(--cp-book-muted); }
-.as-grid th:first-child { min-width: 10em; }
-.as-grid select { min-width: 7em; }
 .as-comparison table { min-width: 35em; table-layout: fixed; }
 .as-comparison thead th:first-child { width: 36%; }
 .as-comparison thead th:last-child { width: 19%; }
