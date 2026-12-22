@@ -7,7 +7,7 @@ Source for [intellectualcraftsmanship.com](https://intellectualcraftsmanship.com
 | Path | What it is |
 | --- | --- |
 | `index.html` | Title page: portrait, introduction, and contents |
-| `tools/` | Tools (in preparation). Each tool can be a self-contained HTML/JS page under this folder. |
+| `tools/` | Workshop index and self-contained tools, including the Behavioral Skills Assessment. |
 | `projects/` | Projects index |
 | `projects/career-basics/` | Career Basics table of contents, driven by `_data/career_basics.yml` |
 | `_posts/` | Career Basics chapters, served at their original `/posts/<name>/` URLs |
@@ -18,6 +18,8 @@ Source for [intellectualcraftsmanship.com](https://intellectualcraftsmanship.com
 Writing links to Substack and the LinkedIn link are set in `_config.yml` (`substack`, `linkedin`).
 
 To add a Career Basics chapter, add the Markdown file to `_posts/`, then list its slug in `_data/career_basics.yml` under both `parts` and `order`.
+
+The assessment's default baseline is a short generic example in `tools/behavioral-skills/example-baseline.json`; replace it with a public-safe matrix when one is ready. Keep IDs stable for unchanged skills and levels so exported assessments remain comparable. The tool saves work in the current browser and exchanges versioned JSON files, with no server-side storage.
 
 ## Local preview
 

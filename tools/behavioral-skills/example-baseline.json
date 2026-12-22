@@ -1,0 +1,186 @@
+{
+  "kind": "behavioral-skills-baseline",
+  "version": 1,
+  "baseline": {
+    "labels": [
+      "Learning",
+      "Practicing",
+      "Proficient"
+    ],
+    "levels": [
+      {
+        "id": "level-associate",
+        "name": "Associate"
+      },
+      {
+        "id": "level-developing",
+        "name": "Developing"
+      },
+      {
+        "id": "level-senior",
+        "name": "Senior"
+      },
+      {
+        "id": "level-staff",
+        "name": "Staff"
+      },
+      {
+        "id": "level-principal",
+        "name": "Principal"
+      }
+    ],
+    "categories": [
+      {
+        "id": "skills",
+        "name": "Skills",
+        "skills": [
+          {
+            "id": "plans-and-sequences-work",
+            "name": "Plans and sequences their own work",
+            "description": "Breaks work into steps, estimates it, and orders it so that commitments are met.",
+            "descriptions": [
+              "Follows a plan someone else wrote; estimates are often missed by a wide margin.",
+              "Writes their own plan for tasks of a few days; flags slips when they happen.",
+              "Plans multi-week work, sequences risky parts first, and re-plans before dates slip."
+            ],
+            "expectations": {
+              "level-associate": 1,
+              "level-developing": 2,
+              "level-senior": 3
+            }
+          },
+          {
+            "id": "writes-clear-documents",
+            "name": "Writes documents others can act on",
+            "description": "Produces written proposals, updates, and decisions that readers can act on without a follow-up meeting.",
+            "descriptions": [
+              "Drafts need significant rework before they can be shared.",
+              "Shares drafts that state the ask and context; readers sometimes need clarification.",
+              "Documents lead with the decision or ask, state trade-offs, and rarely need a follow-up meeting."
+            ],
+            "expectations": {
+              "level-associate": 1,
+              "level-senior": 2,
+              "level-staff": 3
+            }
+          },
+          {
+            "id": "reviews-others-work",
+            "name": "Gives actionable feedback on others' work",
+            "description": "Reviews peers' work and gives specific, actionable comments.",
+            "descriptions": [
+              "Reviews when asked; comments are mostly about surface details.",
+              "Reviews regularly; comments name a concrete problem and a suggested change.",
+              "Comments catch design and risk issues early and explain the reasoning so the author learns."
+            ],
+            "expectations": {
+              "level-developing": 1,
+              "level-senior": 2,
+              "level-staff": 3
+            }
+          }
+        ]
+      },
+      {
+        "id": "traits",
+        "name": "Traits",
+        "skills": [
+          {
+            "id": "works-independently",
+            "name": "Works without day-to-day direction",
+            "description": "Moves work forward between check-ins and brings decisions back at the right moments.",
+            "descriptions": [
+              "Waits for check-ins from a peer or lead before taking the next step.",
+              "Completes work alone but sometimes goes too far before checking in, or checks in too early.",
+              "Drives work to completion alone and brings back only the decisions that need others."
+            ],
+            "expectations": {
+              "level-associate": 1,
+              "level-developing": 2,
+              "level-senior": 3
+            }
+          },
+          {
+            "id": "asks-for-help-early",
+            "name": "Asks for help when blocked",
+            "description": "Notices when they are stuck and asks for help before deadlines are at risk.",
+            "descriptions": [
+              "Stays blocked for days before raising it, or raises it only when asked.",
+              "Asks for help within a day of being blocked; sometimes without saying what was tried.",
+              "Asks promptly, states what was tried, and proposes options."
+            ],
+            "expectations": {
+              "level-associate": 2,
+              "level-developing": 3
+            }
+          },
+          {
+            "id": "follows-through-on-commitments",
+            "name": "Meets commitments or flags risk early",
+            "description": "Delivers what they said they would by the date they said, or says so as soon as a date is at risk.",
+            "descriptions": [
+              "Commitments slip without notice.",
+              "Usually meets commitments; flags risk, but sometimes late.",
+              "Meets committed deadlines or flags risk as soon as it appears, with a revised date."
+            ],
+            "expectations": {
+              "level-associate": 2,
+              "level-developing": 3
+            }
+          }
+        ]
+      },
+      {
+        "id": "behaviors",
+        "name": "Behaviors",
+        "skills": [
+          {
+            "id": "builds-trust",
+            "name": "Builds trust with the people around them",
+            "description": "Keeps confidences, gives credit, and is consistent in what they say to different people.",
+            "descriptions": [
+              "Peers rarely seek them out to discuss problems or early ideas.",
+              "Peers on their own team bring them problems and early ideas.",
+              "People across teams seek them out, and they keep confidences and give credit publicly."
+            ],
+            "expectations": {
+              "level-developing": 1,
+              "level-senior": 2,
+              "level-staff": 3
+            }
+          },
+          {
+            "id": "shares-knowledge",
+            "name": "Shares what they learn",
+            "description": "Makes their knowledge available to others through docs, demos, or pairing.",
+            "descriptions": [
+              "Answers questions when asked directly.",
+              "Writes down or demos what they learned so others can reuse it.",
+              "Regularly runs sessions or writes guides that other teams use."
+            ],
+            "expectations": {
+              "level-developing": 1,
+              "level-senior": 2,
+              "level-principal": 3
+            }
+          },
+          {
+            "id": "raises-disagreement-constructively",
+            "name": "Raises disagreement openly and constructively",
+            "description": "States disagreement in the room with reasons, then commits to the decision.",
+            "descriptions": [
+              "Keeps disagreement private or raises it only after a decision is made.",
+              "Raises disagreement in the meeting, though not always with a proposed alternative.",
+              "Raises disagreement with evidence and an alternative, then commits once a decision is made."
+            ],
+            "expectations": {
+              "level-developing": 1,
+              "level-senior": 2,
+              "level-staff": 3
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
