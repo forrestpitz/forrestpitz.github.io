@@ -9,175 +9,1770 @@
     ],
     "levels": [
       {
-        "id": "level-associate",
-        "name": "Associate"
+        "id": "level-59",
+        "name": "59"
       },
       {
-        "id": "level-developing",
-        "name": "Developing"
+        "id": "level-60",
+        "name": "60"
       },
       {
-        "id": "level-senior",
-        "name": "Senior"
+        "id": "level-61",
+        "name": "61"
       },
       {
-        "id": "level-staff",
-        "name": "Staff"
+        "id": "level-62",
+        "name": "62"
       },
       {
-        "id": "level-principal",
-        "name": "Principal"
+        "id": "level-63",
+        "name": "63"
+      },
+      {
+        "id": "level-64",
+        "name": "64"
+      },
+      {
+        "id": "level-65",
+        "name": "65+"
       }
     ],
     "categories": [
       {
-        "id": "skills",
-        "name": "Skills",
+        "id": "professional-basics",
+        "name": "Professional Basics",
         "skills": [
           {
-            "id": "plans-and-sequences-work",
-            "name": "Plans and sequences their own work",
-            "description": "Breaks work into steps, estimates it, and orders it so that commitments are met.",
+            "id": "drives-work-independently",
+            "name": "Drives work independently",
+            "group": "Scope of Influence and Impact",
             "descriptions": [
-              "Follows a plan someone else wrote; estimates are often missed by a wide margin.",
-              "Writes their own plan for tasks of a few days; flags slips when they happen.",
-              "Plans multi-week work, sequences risky parts first, and re-plans before dates slip."
+              "Needs check-ins from peers or leaders to complete work",
+              "Completes work on their own but may go too deep or too shallow before involving others",
+              "Able to operate fully independently. Brings decision points back to the team as required. Knows when to ask for help vs dig in"
             ],
             "expectations": {
-              "level-associate": 1,
-              "level-developing": 2,
-              "level-senior": 3
+              "level-60": 1,
+              "level-61": 2,
+              "level-62": 2,
+              "level-63": 3
+            },
+            "description": "Able to deliver work on time, on budget, and with features without oversight"
+          },
+          {
+            "id": "delivers-individual-features-reliably",
+            "name": "Delivers individual features reliably",
+            "group": "Scope of Influence and Impact",
+            "descriptions": [
+              "Hits deadlines sporadically",
+              "Delivers work on time and with features consistently",
+              "Delivers work on time and with features that meets the customer needs consistently"
+            ],
+            "expectations": {
+              "level-59": 1,
+              "level-60": 2,
+              "level-61": 2,
+              "level-62": 3
+            },
+            "description": "Consistently hits deadlines"
+          },
+          {
+            "id": "can-present-to-a-varied-audience",
+            "name": "Can present to a varied audience",
+            "group": "Scope of Influence and Impact",
+            "descriptions": [
+              "Can present to the team with slides as a backup",
+              "Able to present without looking at slides",
+              "Able to adapt peresentation to the audience on the fly"
+            ],
+            "expectations": {
+              "level-59": 1,
+              "level-60": 1,
+              "level-61": 2,
+              "level-62": 2,
+              "level-63": 2,
+              "level-64": 2,
+              "level-65": 3
+            },
+            "description": "Can present concepts in a persuasive way to various stakeholders"
+          },
+          {
+            "id": "owns-the-input",
+            "name": "Owns the input",
+            "group": "Professional Basics",
+            "descriptions": [
+              "Identifies slipping upstream dependencies after work is at risk",
+              "Identifies slipping upstream dependencies and surfaces them to leadership",
+              "Identifies slipping upstream dependencies and manages the directly using relationship power"
+            ],
+            "expectations": {
+              "level-61": 1,
+              "level-62": 2,
+              "level-63": 2,
+              "level-64": 2,
+              "level-65": 3
+            },
+            "description": "Ensures that dependencies for their work are completed successfully"
+          },
+          {
+            "id": "brings-work-to-the-team",
+            "name": "Brings work to the team",
+            "group": "Professional Basics",
+            "descriptions": [
+              "Advocates for work less frequently or only when it personally impacts their productivity",
+              "Advocates for work frequently with justification",
+              "Advocates for work aligned with strategic goals"
+            ],
+            "expectations": {
+              "level-61": 1,
+              "level-62": 2,
+              "level-63": 2,
+              "level-64": 3
+            },
+            "description": "Brings both their own ideas and work from"
+          },
+          {
+            "id": "written-communication-is-clear-and-persuasive",
+            "name": "Written communication is clear and persuasive",
+            "group": "Professional Basics",
+            "descriptions": [
+              "Creates written artifacts to explain their thinking",
+              "Tailors writing for the reader",
+              "Creates written artifacts that are easy to read and incorporate feedback from peers and stakeholders"
+            ],
+            "expectations": {
+              "level-59": 1,
+              "level-60": 1,
+              "level-61": 2,
+              "level-62": 2,
+              "level-63": 2,
+              "level-64": 3
             }
           },
           {
-            "id": "writes-clear-documents",
-            "name": "Writes documents others can act on",
-            "description": "Produces written proposals, updates, and decisions that readers can act on without a follow-up meeting.",
+            "id": "brings-value-to-team-discussions",
+            "name": "Brings value to team discussions",
+            "group": "Professional Basics",
             "descriptions": [
-              "Drafts need significant rework before they can be shared.",
-              "Shares drafts that state the ask and context; readers sometimes need clarification.",
-              "Documents lead with the decision or ask, state trade-offs, and rarely need a follow-up meeting."
+              "Asks questions in team forums",
+              "Brings ideas and feedback to team discussions",
+              "Finds ways to involve others and get the whole team to contribute ideas"
             ],
             "expectations": {
-              "level-associate": 1,
-              "level-senior": 2,
-              "level-staff": 3
+              "level-59": 1,
+              "level-60": 1,
+              "level-61": 2,
+              "level-62": 2,
+              "level-63": 2,
+              "level-64": 3
             }
           },
           {
-            "id": "reviews-others-work",
-            "name": "Gives actionable feedback on others' work",
-            "description": "Reviews peers' work and gives specific, actionable comments.",
+            "id": "contributes-to-team-goals",
+            "name": "Contributes to team goals",
+            "group": "Professional Basics",
             "descriptions": [
-              "Reviews when asked; comments are mostly about surface details.",
-              "Reviews regularly; comments name a concrete problem and a suggested change.",
-              "Comments catch design and risk issues early and explain the reasoning so the author learns."
+              "Brings ideas to team planning discussions",
+              "Advocates for larger initatives with clear outcomes",
+              "Sets goals that have metrics tied to impact"
             ],
             "expectations": {
-              "level-developing": 1,
-              "level-senior": 2,
-              "level-staff": 3
+              "level-62": 1,
+              "level-63": 1,
+              "level-64": 2,
+              "level-65": 3
+            }
+          },
+          {
+            "id": "meets-deadlines",
+            "name": "Meets deadlines",
+            "group": "Professional Basics",
+            "descriptions": [
+              "Occasional missed deadlines",
+              "Missess deadlines but highlights risks early",
+              "Adjusts plans to ensure deadlines are met"
+            ],
+            "expectations": {
+              "level-59": 1,
+              "level-60": 2,
+              "level-61": 2,
+              "level-62": 2,
+              "level-63": 3
+            }
+          },
+          {
+            "id": "can-prioritize-their-own-work",
+            "name": "Can prioritize their own work",
+            "group": "Professional Basics",
+            "descriptions": [
+              "Occasional misaligned priorities",
+              "Priorities align with team goals",
+              "Priorities align with org wide strategic priorities"
+            ],
+            "expectations": {
+              "level-59": 1,
+              "level-60": 2,
+              "level-61": 2,
+              "level-62": 3
+            }
+          },
+          {
+            "id": "prioritizes-the-team-s-work",
+            "name": "Prioritizes the team's work",
+            "group": "Professional Basics",
+            "descriptions": [
+              "Identifies occasional misaligned work",
+              "Publically advocates for priority initatives",
+              "Frequently bring team work and attention back to priorities"
+            ],
+            "expectations": {
+              "level-61": 1,
+              "level-62": 1,
+              "level-63": 2,
+              "level-64": 2,
+              "level-65": 3
+            }
+          },
+          {
+            "id": "adjusting-quickly-to-changes-in-direction",
+            "name": "Adjusting quickly to changes in direction",
+            "group": "Adaptability",
+            "descriptions": [
+              "Can be derrailed by change. May continue to work on previous prorities",
+              "Handles change in stride",
+              "Proactively identifies potential forces of change and prepares for them"
+            ],
+            "expectations": {
+              "level-61": 1,
+              "level-62": 2,
+              "level-63": 2,
+              "level-64": 3
+            }
+          },
+          {
+            "id": "helping-others-adapt-to-change",
+            "name": "Helping others adapt to change",
+            "group": "Adaptability",
+            "descriptions": [
+              "Focuses on the impact of the change on themselves",
+              "Brings clarity to team discussions about change",
+              "Proactively identifies potential forces of change and helps the team prepare for them"
+            ],
+            "expectations": {
+              "level-62": 1,
+              "level-63": 2,
+              "level-64": 2,
+              "level-65": 3
+            }
+          },
+          {
+            "id": "get-agreement-on-a-proposal",
+            "name": "Get agreement on a proposal",
+            "group": "Professional Basics",
+            "descriptions": [
+              "Brings clear written proposal to discuss",
+              "Brings in some ideas from stakeholders into their proposal",
+              "Engages with stakeholders ahead of discussion to ensure the proposal will be a success"
+            ],
+            "expectations": {
+              "level-60": 1,
+              "level-61": 1,
+              "level-62": 2,
+              "level-63": 2,
+              "level-64": 3
+            }
+          },
+          {
+            "id": "decomposing-ambiguous-work-into-concrete-steps",
+            "name": "Decomposing ambiguous work into concrete steps",
+            "group": "Drive for Results and Technical Excellence",
+            "descriptions": [
+              "May miss gaps or sequencing",
+              "Defines clear, ordered tasks with identified dependencies and risks",
+              "Creates plans that others can follow and reuse"
+            ],
+            "expectations": {
+              "level-62": 1,
+              "level-63": 2,
+              "level-64": 3
+            }
+          },
+          {
+            "id": "manages-time-vs-scope-tradeoffs",
+            "name": "Manages time vs scope tradeoffs",
+            "group": "Professional Basics",
+            "descriptions": [
+              "Reacts to deadlines by cutting scope ad hoc",
+              "Proactively negotiates tradeoffs with stakeholders",
+              "Identifies risks early to create an outcome that meets the constraints"
+            ],
+            "expectations": {
+              "level-61": 1,
+              "level-62": 2,
+              "level-63": 2,
+              "level-64": 3
+            }
+          },
+          {
+            "id": "maintains-operational-hygiene-tickets-docs-status",
+            "name": "Maintains operational hygiene (tickets, docs, status)",
+            "group": "Professional Basics",
+            "descriptions": [
+              "Updates artifacts occasionally",
+              "Keeps their tickts/docs/reports up to date",
+              "Finds improvements to team operational process"
+            ],
+            "expectations": {
+              "level-59": 1,
+              "level-60": 2,
+              "level-61": 2,
+              "level-62": 3
+            }
+          },
+          {
+            "id": "adjusts-communication-depth-to-the-audience",
+            "name": "Adjusts communication depth to the audience",
+            "group": "Professional Basics",
+            "descriptions": [
+              "Over or under explains regardless of the audience",
+              "Preplans level of communication for audience",
+              "Can tailor level of depth on the fly"
+            ],
+            "expectations": {
+              "level-60": 1,
+              "level-61": 2,
+              "level-62": 2,
+              "level-63": 3
+            }
+          },
+          {
+            "id": "asks-questions-early",
+            "name": "Asks questions early",
+            "group": "Professional Basics",
+            "descriptions": [
+              "Waits too long to ask risking scrap/rework",
+              "Consistently asks questions about their own work",
+              "Asks questions of their peers both to understand and to direct"
+            ],
+            "expectations": {
+              "level-59": 1,
+              "level-60": 2,
+              "level-61": 2,
+              "level-62": 3
+            }
+          },
+          {
+            "id": "handles-dissagreement-without-escalation",
+            "name": "Handles dissagreement without escalation",
+            "group": "Professional Basics",
+            "descriptions": [
+              "Avoids or personalizes conflict or goes to leadership to resolve disputes",
+              "Engages respectfully but may escallate to leadership occasionally",
+              "Uses dissagreements to push for good out comes and strengthen relationships"
+            ],
+            "expectations": {
+              "level-61": 1,
+              "level-62": 2,
+              "level-63": 2,
+              "level-64": 3
+            }
+          },
+          {
+            "id": "seeks-feedback-and-incorperates-it",
+            "name": "Seeks feedback and incorperates it",
+            "group": "Drive for Results and Technical Excellence",
+            "descriptions": [
+              "Asks sporadically and applies selectively",
+              "Regularly solicits and integrates feedback into work",
+              "Actively creates feedback loops that measurably improve results"
+            ],
+            "expectations": {
+              "level-60": 1,
+              "level-61": 2,
+              "level-62": 2,
+              "level-63": 2,
+              "level-64": 3
+            }
+          },
+          {
+            "id": "taking-on-an-unfamiliar-domain-quickly",
+            "name": "Taking on an unfamiliar domain quickly",
+            "group": "Professional Basics",
+            "descriptions": [
+              "Needs significant ramp time and guidance",
+              "Builds working knowledge quickly and delivers incrementally",
+              "Ramps up quickly and brings others with them"
+            ],
+            "expectations": {
+              "level-61": 1,
+              "level-62": 1,
+              "level-63": 2,
+              "level-64": 2,
+              "level-65": 3
+            }
+          },
+          {
+            "id": "avoids-repeating-mistakes",
+            "name": "Avoids repeating mistakes",
+            "group": "Professional Basics",
+            "descriptions": [
+              "Fixes issues but repeats patterns",
+              "Identifies causes and avoids repeat issues",
+              "Institutionalizes learning to prevent the team repeating mistakes"
+            ],
+            "expectations": {
+              "level-61": 1,
+              "level-62": 2,
+              "level-63": 2,
+              "level-64": 3
+            }
+          },
+          {
+            "id": "helps-others-grow",
+            "name": "Helps others grow",
+            "group": "Professional Basics",
+            "descriptions": [
+              "Shares help when asked",
+              "Provides guidance and oportunities for others to develop",
+              "Systematically develops people and grows the team"
+            ],
+            "expectations": {
+              "level-62": 1,
+              "level-63": 2,
+              "level-64": 2,
+              "level-65": 3
+            }
+          },
+          {
+            "id": "knows-when-good-enough-is-enough",
+            "name": "Knows when \"good enough\" is enough",
+            "group": "Professional Basics",
+            "descriptions": [
+              "Over or under engineers",
+              "Aligns quality with context and constraints",
+              "Focuses quality in the most essential places"
+            ],
+            "expectations": {
+              "level-62": 1,
+              "level-63": 2,
+              "level-64": 2,
+              "level-65": 3
+            }
+          },
+          {
+            "id": "shares-context-without-being-asked",
+            "name": "Shares context without being asked",
+            "group": "Professional Basics",
+            "descriptions": [
+              "Shares only when prompted",
+              "Proactively communicates context",
+              "Proactively communicates context and ensures others understand"
+            ],
+            "expectations": {
+              "level-60": 1,
+              "level-61": 1,
+              "level-62": 2,
+              "level-63": 2,
+              "level-64": 3
+            }
+          },
+          {
+            "id": "gives-useful-actionable-feedback",
+            "name": "Gives useful, actionable feedback",
+            "group": "Professional Basics",
+            "descriptions": [
+              "Feedback isn't behavioral",
+              "Feedback is behavioral but infrequent",
+              "Delivers behavioral feedback that changes behavior"
+            ],
+            "expectations": {
+              "level-62": 1,
+              "level-63": 2,
+              "level-64": 3
+            }
+          },
+          {
+            "id": "builds-trust-with-others-around-them",
+            "name": "Builds trust with others around them",
+            "group": "Professional Basics",
+            "descriptions": [
+              "Builds trust through consistent delivery",
+              "Is reliable, transparent, and consistent in their work",
+              "Proactively finds ways to do favors for others"
+            ],
+            "expectations": {
+              "level-59": 1,
+              "level-60": 1,
+              "level-61": 2,
+              "level-62": 2,
+              "level-63": 3
+            }
+          },
+          {
+            "id": "shapes-work-with-their-understanding-of-the-why",
+            "name": "Shapes work with their understanding of the \"why\"",
+            "group": "Scope of Influence and Impact",
+            "descriptions": [
+              "Asks for the why behind their tasks",
+              "Suggests adjustments to their tasks based on the why",
+              "Suggests adjustments to larger plans based on their understanding of org goals"
+            ],
+            "expectations": {
+              "level-61": 1,
+              "level-62": 1,
+              "level-63": 2,
+              "level-64": 3
+            }
+          },
+          {
+            "id": "can-tie-their-work-to-the-organizational-goals",
+            "name": "Can tie their work to the organizational goals",
+            "group": "Scope of Influence and Impact",
+            "descriptions": [
+              "Understands goals but doesn't connect them to daily work",
+              "Clearly links work outputs to team goals",
+              "Prioritizes and shapes work to meet org wide goals"
+            ],
+            "expectations": {
+              "level-61": 1,
+              "level-62": 2,
+              "level-63": 2,
+              "level-64": 3
+            }
+          },
+          {
+            "id": "pushes-back-on-low-impact-work",
+            "name": "Pushes back on low impact work",
+            "group": "Professional Basics",
+            "descriptions": [
+              "Accepts most requests",
+              "Questions and deprioritizes low-value tasks",
+              "Knows when to take on lower value work because of it's relationship value"
+            ],
+            "expectations": {
+              "level-61": 1,
+              "level-62": 2,
+              "level-63": 2,
+              "level-64": 3
+            }
+          },
+          {
+            "id": "documents-tradeoffs-clearly",
+            "name": "Documents tradeoffs clearly",
+            "group": "Professional Basics",
+            "descriptions": [
+              "Mentions tradeoffs informally",
+              "Documents tradeoffs in decision artifacts",
+              "Identifies the implication of larger systemic tradeoffs that must be managed"
+            ],
+            "expectations": {
+              "level-60": 1,
+              "level-61": 1,
+              "level-62": 2,
+              "level-63": 2,
+              "level-64": 3
+            }
+          },
+          {
+            "id": "mentors-others-effectively",
+            "name": "Mentors others effectively",
+            "group": "Drive for Results and Technical Excellence",
+            "descriptions": [
+              "Shares knowledge ad hoc",
+              "Has a strucutured way to mentor",
+              "Creates teachable equivilents for key skills to help others grow"
+            ],
+            "expectations": {
+              "level-62": 1,
+              "level-63": 2,
+              "level-64": 2,
+              "level-65": 3
+            }
+          },
+          {
+            "id": "raises-the-team-standards",
+            "name": "Raises the team standards",
+            "group": "Professional Basics",
+            "descriptions": [
+              "Meets standards",
+              "Advocates for improvements",
+              "Holds the team to a higher bar"
+            ],
+            "expectations": {
+              "level-61": 1,
+              "level-62": 1,
+              "level-63": 2,
+              "level-64": 2,
+              "level-65": 3
+            }
+          },
+          {
+            "id": "creates-reusable-artifacts-docs-tools-patterns",
+            "name": "Creates reusable artifacts (docs, tools, patterns)",
+            "group": "Professional Basics",
+            "descriptions": [
+              "Builds one-off solutions",
+              "Generalizes work for reuse",
+              "Shares artifacts outside of the team to drive broader impact"
+            ],
+            "expectations": {
+              "level-62": 1,
+              "level-63": 2,
+              "level-64": 2,
+              "level-65": 3
+            }
+          },
+          {
+            "id": "aligns-stakeholders-without-authority",
+            "name": "Aligns stakeholders without authority",
+            "group": "Scope of Influence and Impact",
+            "descriptions": [
+              "Relies on formal authority or escalations",
+              "Build relationships proactively to get alignment",
+              "Uses relationships and proactive discussion to get alignment"
+            ],
+            "expectations": {
+              "level-62": 1,
+              "level-63": 2,
+              "level-64": 2,
+              "level-65": 3
+            }
+          },
+          {
+            "id": "sustains-output-without-burnout",
+            "name": "Sustains output without burnout",
+            "group": "Professional Basics",
+            "descriptions": [
+              "Has an inconsistent pace",
+              "Maintains a steady healthy output",
+              "Identifies ways to take on more without burning out"
+            ],
+            "expectations": {
+              "level-61": 1,
+              "level-62": 1,
+              "level-63": 2,
+              "level-64": 3
+            }
+          },
+          {
+            "id": "surfaces-risks-early",
+            "name": "Surfaces risks early",
+            "group": "Professional Basics",
+            "descriptions": [
+              "Notices risks but doesn't surface them",
+              "Communciates clearly when risks are found",
+              "Proactively looks for risks and proposes mitigations"
+            ],
+            "expectations": {
+              "level-61": 1,
+              "level-62": 2,
+              "level-63": 2,
+              "level-64": 3
+            }
+          },
+          {
+            "id": "identifies-risks-early-in-development-process",
+            "name": "Identifies risks early in development process",
+            "group": "Quality Code and Engineering Lifecycle",
+            "descriptions": [
+              "Sees risks during implementation",
+              "Flags risks during planning",
+              "Pre-mortems risks"
+            ],
+            "expectations": {
+              "level-61": 1,
+              "level-62": 2,
+              "level-63": 2,
+              "level-64": 3
+            }
+          },
+          {
+            "id": "takes-personal-accountability-for-customer-experience",
+            "name": "Takes personal accountability for customer experience",
+            "group": "Customer Focus",
+            "descriptions": [
+              "Focuses on assigned tasks",
+              "Considers customer impact in work",
+              "Proactively looks for potential customer impact"
+            ],
+            "expectations": {
+              "level-60": 1,
+              "level-61": 1,
+              "level-62": 2,
+              "level-63": 2,
+              "level-64": 3
+            }
+          },
+          {
+            "id": "evaluates-tradeoffs-with-customer-needs-in-mind",
+            "name": "Evaluates tradeoffs with customer needs in mind",
+            "group": "Customer Focus",
+            "descriptions": [
+              "Considers internal constraints first",
+              "Balances customer and system needs",
+              "Makes tradefoffs that maximize customer value"
+            ],
+            "expectations": {
+              "level-60": 1,
+              "level-61": 1,
+              "level-62": 2,
+              "level-63": 2,
+              "level-64": 3
+            }
+          },
+          {
+            "id": "uses-the-product-and-brings-places-for-improvement-to-the-team",
+            "name": "Uses the product and brings places for improvement to the team",
+            "group": "Customer Focus",
+            "descriptions": [
+              "Uses product occasionally",
+              "Uses product but sporadically brings suggestions back",
+              "Identifies larger scale changes that would improve the customer experience"
+            ],
+            "expectations": {
+              "level-60": 1,
+              "level-61": 1,
+              "level-62": 2,
+              "level-63": 3
+            }
+          },
+          {
+            "id": "perseveres-through-setbacks",
+            "name": "Perseveres through setbacks",
+            "group": "Drive for Results and Technical Excellence",
+            "descriptions": [
+              "Gets slowed or frustrated by obstacles",
+              "Maintains progress despite setbacks",
+              "Sees setbacks as a way to learn"
+            ],
+            "expectations": {
+              "level-60": 1,
+              "level-61": 1,
+              "level-62": 2,
+              "level-63": 2,
+              "level-64": 3
+            }
+          },
+          {
+            "id": "has-the-behavioral-dicipline-to-do-what-needs-to-be-done-not-just-what-is-enjoyable",
+            "name": "Has the behavioral dicipline to do what needs to be done not just what is enjoyable",
+            "group": "Drive for Results and Technical Excellence",
+            "descriptions": [
+              "Prefers interesting tasks",
+              "Completes necessary work consistently",
+              "Looks for oportunities for impact regardless of preference"
+            ],
+            "expectations": {
+              "level-59": 1,
+              "level-60": 1,
+              "level-61": 2,
+              "level-62": 2,
+              "level-63": 2,
+              "level-64": 2,
+              "level-65": 3
+            }
+          },
+          {
+            "id": "proactively-takes-on-hard-problems",
+            "name": "Proactively takes on hard problems",
+            "group": "Drive for Results and Technical Excellence",
+            "descriptions": [
+              "Avoids difficult work or doesn't volunteer",
+              "Takes on challenging tasks when asked",
+              "Seeks out high-impact difficult problems proactively"
+            ],
+            "expectations": {
+              "level-60": 1,
+              "level-61": 1,
+              "level-62": 2,
+              "level-63": 2,
+              "level-64": 3
+            }
+          },
+          {
+            "id": "proactively-plans-for-obstacles-and-consequences",
+            "name": "Proactively plans for obstacles and consequences",
+            "group": "Drive for Results and Technical Excellence",
+            "descriptions": [
+              "Reacts to issues as they arise",
+              "Anticipates common obstacles",
+              "Identifies second order affects and plans for contingencies"
+            ],
+            "expectations": {
+              "level-61": 1,
+              "level-62": 2,
+              "level-63": 2,
+              "level-64": 3
+            }
+          },
+          {
+            "id": "communicates-ahead-of-a-miss",
+            "name": "Communicates ahead of a miss",
+            "group": "Drive for Results and Technical Excellence",
+            "descriptions": [
+              "Work moves from green to red",
+              "Flags potential misses early",
+              "Flags risk early and comes with mitigation plans"
+            ],
+            "expectations": {
+              "level-59": 1,
+              "level-60": 1,
+              "level-61": 2,
+              "level-62": 2,
+              "level-63": 3
+            }
+          },
+          {
+            "id": "identifies-skill-gaps-on-the-team-that-will-be-needed-in-the-future",
+            "name": "Identifies skill gaps on the team that will be needed in the future",
+            "group": "Drive for Results and Technical Excellence",
+            "descriptions": [
+              "Notices current gaps",
+              "Anticipates near-term needs",
+              "Shapes hiring and development based on future needs"
+            ],
+            "expectations": {
+              "level-62": 1,
+              "level-63": 1,
+              "level-64": 2,
+              "level-65": 3
+            }
+          },
+          {
+            "id": "challenges-the-status-quo-and-proposes-alternatives",
+            "name": "Challenges the status quo and proposes alternatives",
+            "group": "Innovation",
+            "descriptions": [
+              "Accepts existing approaches",
+              "Suggests improvements",
+              "Brings well thought out alternatives to the team"
+            ],
+            "expectations": {
+              "level-60": 1,
+              "level-61": 1,
+              "level-62": 2,
+              "level-63": 2,
+              "level-64": 3
+            }
+          },
+          {
+            "id": "willing-to-professionally-subordinate-themselves",
+            "name": "Willing to professionally subordinate themselves",
+            "group": "Professional Basics",
+            "descriptions": [
+              "Re-visits closed decisions",
+              "Accepts decisions that have been made begruginly",
+              "Advocates for decisions even if they dissagreed with them"
+            ],
+            "expectations": {
+              "level-60": 1,
+              "level-61": 1,
+              "level-62": 2,
+              "level-63": 2,
+              "level-64": 3
+            }
+          },
+          {
+            "id": "models-strong-opinions-loosely-held",
+            "name": "Models \u201cstrong opinions, loosely held\u201d",
+            "group": "Innovation",
+            "descriptions": [
+              "Rigid in views or approaches",
+              "Forms opinions but updates with evidence",
+              "Defends positions vociferously but can adapt quicly to new information"
+            ],
+            "expectations": {
+              "level-59": 1,
+              "level-60": 1,
+              "level-61": 2,
+              "level-62": 2,
+              "level-63": 2,
+              "level-64": 3
+            }
+          },
+          {
+            "id": "champions-peer-contributions-ideas",
+            "name": "Champions peer contributions/ideas",
+            "group": "Innovation",
+            "descriptions": [
+              "Focuses on their own work",
+              "Acknowleges other's contributions",
+              "Actively looks for ways to support and amplify peer's ideas"
+            ],
+            "expectations": {
+              "level-59": 1,
+              "level-60": 1,
+              "level-61": 2,
+              "level-62": 3
+            }
+          },
+          {
+            "id": "generates-multiple-reasonable-options-and-chooses-effectively",
+            "name": "Generates multiple reasonable options and chooses effectively",
+            "group": "Collaboration and Judgement",
+            "descriptions": [
+              "Proposes single solutions or weak alternatives",
+              "Deeply evaulates multiple options",
+              "Surfaces tradeoffs and gathers input from others when proposing options"
+            ],
+            "expectations": {
+              "level-60": 1,
+              "level-61": 2,
+              "level-62": 2,
+              "level-63": 3
+            }
+          },
+          {
+            "id": "make-decisions-independently-and-gathers-input",
+            "name": "Make decisions independently and gathers input",
+            "group": "Collaboration and Judgement",
+            "descriptions": [
+              "Over relies on direction",
+              "Gathers input but relies on leadership to decide",
+              "Builds proposals that consider the inputs of others and communicates what decisions have been made to all parties"
+            ],
+            "expectations": {
+              "level-60": 1,
+              "level-61": 1,
+              "level-62": 2,
+              "level-63": 2,
+              "level-64": 3
+            }
+          },
+          {
+            "id": "has-strong-internal-and-external-network",
+            "name": "Has strong internal and external network",
+            "group": "Collaboration and Judgement",
+            "descriptions": [
+              "Limited connections",
+              "Builts connections with the team",
+              "Has relationships in the team, the org, the company, and across the industry"
+            ],
+            "expectations": {
+              "level-59": 1,
+              "level-60": 1,
+              "level-61": 1,
+              "level-62": 2,
+              "level-63": 2,
+              "level-64": 2,
+              "level-65": 3
+            }
+          },
+          {
+            "id": "seeks-diverse-perspectives",
+            "name": "Seeks diverse perspectives",
+            "group": "Collaboration and Judgement",
+            "descriptions": [
+              "Consutls familiar voices",
+              "Engages in different veiwpoints",
+              "Systemically incorporates diverse perspectives into all decisions"
+            ],
+            "expectations": {
+              "level-60": 1,
+              "level-61": 2,
+              "level-62": 2,
+              "level-63": 3
+            }
+          },
+          {
+            "id": "acts-as-a-learn-it-all-rather-than-a-know-it-all",
+            "name": "Acts as a \"Learn it all\" rather than a \"know it all\"",
+            "group": "Adaptability",
+            "descriptions": [
+              "Defendds existing knowledge",
+              "Stays open to new ideas",
+              "Sees dissagreement as a way to learn"
+            ],
+            "expectations": {
+              "level-59": 1,
+              "level-60": 1,
+              "level-61": 2,
+              "level-62": 2,
+              "level-63": 3
+            }
+          },
+          {
+            "id": "looks-for-ways-to-change-process-to-meet-the-current-team",
+            "name": "Looks for ways to change process to meet the current team",
+            "group": "Adaptability",
+            "descriptions": [
+              "Follows existing process rigidly",
+              "Adapts to new process and suggets adjustments",
+              "Adapts process to the team and the charter"
+            ],
+            "expectations": {
+              "level-61": 1,
+              "level-62": 1,
+              "level-63": 2,
+              "level-64": 2,
+              "level-65": 3
+            }
+          },
+          {
+            "id": "drives-impact-even-in-uncertain-or-changing-situations",
+            "name": "Drives impact even in uncertain or changing situations",
+            "group": "Adaptability",
+            "descriptions": [
+              "Slows down in ambiguous situations",
+              "Maintains progress amid change",
+              "Cretes clarity for others in uncertain environments"
+            ],
+            "expectations": {
+              "level-60": 1,
+              "level-61": 1,
+              "level-62": 2,
+              "level-63": 2,
+              "level-64": 2,
+              "level-65": 3
+            }
+          },
+          {
+            "id": "looks-outside-and-adjusts-approach-to-meet-the-oportunities-and-threats",
+            "name": "Looks \"outside\" and adjusts approach to meet the oportunities and threats",
+            "group": "Adaptability",
+            "descriptions": [
+              "Focuses intenrally",
+              "Considers external forces",
+              "Adapts strategy based on external signals and trends"
+            ],
+            "expectations": {
+              "level-62": 1,
+              "level-63": 2,
+              "level-64": 2,
+              "level-65": 3
             }
           }
         ]
       },
       {
-        "id": "traits",
-        "name": "Traits",
+        "id": "engineering",
+        "name": "Engineering",
         "skills": [
           {
-            "id": "works-independently",
-            "name": "Works without day-to-day direction",
-            "description": "Moves work forward between check-ins and brings decisions back at the right moments.",
+            "id": "identifies-root-causes-vs-symptoms",
+            "name": "Identifies root causes vs symptoms",
+            "group": "Quality Code and Engineering Lifecycle",
             "descriptions": [
-              "Waits for check-ins from a peer or lead before taking the next step.",
-              "Completes work alone but sometimes goes too far before checking in, or checks in too early.",
-              "Drives work to completion alone and brings back only the decisions that need others."
+              "Only fixes visable issues",
+              "Analyzes the system after issues to identify root causes",
+              "Identifies systemic issues and creates preventative controls"
             ],
             "expectations": {
-              "level-associate": 1,
-              "level-developing": 2,
-              "level-senior": 3
+              "level-61": 1,
+              "level-62": 2,
+              "level-63": 2,
+              "level-64": 3
             }
           },
           {
-            "id": "asks-for-help-early",
-            "name": "Asks for help when blocked",
-            "description": "Notices when they are stuck and asks for help before deadlines are at risk.",
+            "id": "selects-appropriate-internal-external-technologies",
+            "name": "Selects appropriate internal/external technologies",
+            "group": "Product, Service, Technical Design, and Implementation",
             "descriptions": [
-              "Stays blocked for days before raising it, or raises it only when asked.",
-              "Asks for help within a day of being blocked; sometimes without saying what was tried.",
-              "Asks promptly, states what was tried, and proposes options."
+              "Defaults to familiar tools",
+              "Evaluates options against requriements",
+              "Identifies both short and long-term outcomes"
             ],
             "expectations": {
-              "level-associate": 2,
-              "level-developing": 3
+              "level-60": 1,
+              "level-61": 1,
+              "level-62": 2,
+              "level-63": 2,
+              "level-64": 3
             }
           },
           {
-            "id": "follows-through-on-commitments",
-            "name": "Meets commitments or flags risk early",
-            "description": "Delivers what they said they would by the date they said, or says so as soon as a date is at risk.",
+            "id": "drives-alignment-on-interfaces-between-components",
+            "name": "Drives alignment on interfaces between components",
+            "group": "Product, Service, Technical Design, and Implementation",
             "descriptions": [
-              "Commitments slip without notice.",
-              "Usually meets commitments; flags risk, but sometimes late.",
-              "Meets committed deadlines or flags risk as soon as it appears, with a revised date."
+              "Informally defines interaction patterns",
+              "Defines clear contracts between components",
+              "Ensures that contracts consider stability and scalability needs and will support long-term needs"
             ],
             "expectations": {
-              "level-associate": 2,
-              "level-developing": 3
+              "level-61": 1,
+              "level-62": 2,
+              "level-63": 2,
+              "level-64": 3
+            }
+          },
+          {
+            "id": "leads-design-reviews-sharing-best-practices",
+            "name": "Leads design reviews sharing best practices",
+            "group": "Product, Service, Technical Design, and Implementation",
+            "descriptions": [
+              "Participates passively",
+              "Contributes best practices unprompted",
+              "Identifies best practes from across the org and brings ideas together"
+            ],
+            "expectations": {
+              "level-60": 1,
+              "level-61": 1,
+              "level-62": 2,
+              "level-63": 2,
+              "level-64": 3
+            }
+          },
+          {
+            "id": "drives-designs-and-engineering-practices-across-the-team",
+            "name": "Drives designs and engineering practices across the team",
+            "group": "Product, Service, Technical Design, and Implementation",
+            "descriptions": [
+              "Follows existing practices",
+              "Improves practices within their scope",
+              "Shapes engineering standards across teams"
+            ],
+            "expectations": {
+              "level-61": 1,
+              "level-62": 1,
+              "level-63": 2,
+              "level-64": 2,
+              "level-65": 3
+            }
+          },
+          {
+            "id": "writing-code-for-concrete-ask",
+            "name": "Writing code for concrete ask",
+            "group": "Product, Service, Technical Design, and Implementation",
+            "descriptions": [
+              "Delivers code that meets requirements given",
+              "Delivers code that is efficient, correct and considers the impact needed",
+              "Anticipates edge cases and integrates seamlessly into the existing system"
+            ],
+            "expectations": {
+              "level-59": 1,
+              "level-60": 1,
+              "level-61": 2,
+              "level-62": 2,
+              "level-63": 3,
+              "level-64": 3,
+              "level-65": 3
+            }
+          },
+          {
+            "id": "architecting-a-service",
+            "name": "Architecting a service",
+            "group": "Product, Service, Technical Design, and Implementation",
+            "descriptions": [
+              "Understand individual compoents but may miss how they fit into the broader whole",
+              "Designs services that meet requirements and constraints",
+              "Manges scalability concers that match the needs long-term"
+            ],
+            "expectations": {
+              "level-61": 1,
+              "level-62": 2,
+              "level-63": 2,
+              "level-64": 3
+            }
+          },
+          {
+            "id": "writes-readable-maintainable-code",
+            "name": "Writes readable, maintainable code",
+            "group": "Quality Code and Engineering Lifecycle",
+            "descriptions": [
+              "Code works but is hard to consume",
+              "Code is maintaable and well comented",
+              "Code can be easily extended and improved"
+            ],
+            "expectations": {
+              "level-59": 1,
+              "level-60": 1,
+              "level-61": 2,
+              "level-62": 2,
+              "level-63": 3
+            }
+          },
+          {
+            "id": "uses-an-appropriate-level-of-abstraction",
+            "name": "Uses an appropriate level of abstraction",
+            "group": "Product, Service, Technical Design, and Implementation",
+            "descriptions": [
+              "Over or under abstracts",
+              "Applies abstraction to improve maintainability",
+              "Designs systems that simplify without hiding critical detail"
+            ],
+            "expectations": {
+              "level-60": 1,
+              "level-61": 1,
+              "level-62": 2,
+              "level-63": 2,
+              "level-64": 3
+            }
+          },
+          {
+            "id": "builds-for-diagnosability-and-observability",
+            "name": "Builds for diagnosability and observability",
+            "group": "Product, Service, Technical Design, and Implementation",
+            "descriptions": [
+              "Adds minimal logging and metrics",
+              "Includes useful logs and metrics",
+              "Designs systems with observability as a first class requirement"
+            ],
+            "expectations": {
+              "level-60": 1,
+              "level-61": 1,
+              "level-62": 2,
+              "level-63": 2,
+              "level-64": 3
+            }
+          },
+          {
+            "id": "structures-code-for-change-modularity",
+            "name": "Structures code for change (modularity)",
+            "group": "Product, Service, Technical Design, and Implementation",
+            "descriptions": [
+              "Code is tightly coupled",
+              "Breaks code into modular compoennts",
+              "Designs systems that can adapt easily to changing requirements"
+            ],
+            "expectations": {
+              "level-60": 1,
+              "level-61": 1,
+              "level-62": 2,
+              "level-63": 2,
+              "level-64": 3
+            }
+          },
+          {
+            "id": "is-systemic-in-debugging-issues",
+            "name": "Is systemic in debugging issues",
+            "group": "Product, Service, Technical Design, and Implementation",
+            "descriptions": [
+              "Debugs by trial and error",
+              "Uses consistant approaches to isolate issues",
+              "Rapidly diagnoses complex cross-system problems"
+            ],
+            "expectations": {
+              "level-59": 1,
+              "level-60": 1,
+              "level-61": 2,
+              "level-62": 2,
+              "level-63": 2,
+              "level-64": 3
+            }
+          },
+          {
+            "id": "can-manage-engineering-tradeoffs-latency-consistency-cost",
+            "name": "Can manage engineering tradeoffs (latency, consistency, cost)",
+            "group": "Product, Service, Technical Design, and Implementation",
+            "descriptions": [
+              "Understand tradeoffs conceptually",
+              "Calls out what tradeoffs are made at design time",
+              "Continually identifies and surfaces tradeoffs"
+            ],
+            "expectations": {
+              "level-59": 1,
+              "level-60": 1,
+              "level-61": 2,
+              "level-62": 2,
+              "level-63": 2,
+              "level-64": 3
+            }
+          },
+          {
+            "id": "can-scope-a-project-to-meet-a-deadline",
+            "name": "Can scope a project to meet a deadline",
+            "group": "Product, Service, Technical Design, and Implementation",
+            "descriptions": [
+              "Delivers requirements as written retgardless of timeline",
+              "Identifies deadline risk early but may not be able to adjust on the fly",
+              "Able to hit deadlines reliably and communicates clearly what that costs"
+            ],
+            "expectations": {
+              "level-61": 1,
+              "level-62": 2,
+              "level-63": 2,
+              "level-64": 3
+            }
+          },
+          {
+            "id": "comments-code-clearly-and-with-context",
+            "name": "Comments code clearly and with context",
+            "group": "Product, Service, Technical Design, and Implementation",
+            "descriptions": [
+              "Write minimal or redundant comments",
+              "Documents intent and non-obvious decisions",
+              "Uses comments to share not just the how but the why behind decisions"
+            ],
+            "expectations": {
+              "level-59": 1,
+              "level-60": 2,
+              "level-61": 2,
+              "level-62": 2,
+              "level-63": 3
+            }
+          },
+          {
+            "id": "optimizing-an-existing-codebase",
+            "name": "Optimizing an existing codebase",
+            "group": "Product, Service, Technical Design, and Implementation",
+            "descriptions": [
+              "Makes local optimizations",
+              "Looks fo rsystemic performance improvments",
+              "Ties improvements to metrics to ensure there's a measuragble impact"
+            ],
+            "expectations": {
+              "level-60": 1,
+              "level-61": 1,
+              "level-62": 2,
+              "level-63": 2,
+              "level-64": 3
+            }
+          },
+          {
+            "id": "avoids-techincally-correct-but-practically-wrong",
+            "name": "Avoids techincally correct but practically wrong",
+            "group": "Product, Service, Technical Design, and Implementation",
+            "descriptions": [
+              "Focsses on correctness over usefullness",
+              "Balances theory with practical needs",
+              "Prioritizes solutions that work in real work contexts"
+            ],
+            "expectations": {
+              "level-60": 1,
+              "level-61": 2,
+              "level-62": 2,
+              "level-63": 2
+            }
+          },
+          {
+            "id": "can-effectively-use-tests-to-de-risk-the-system",
+            "name": "Can effectively use tests to de-risk the system",
+            "group": "Quality Code and Engineering Lifecycle",
+            "descriptions": [
+              "Writes basic tests",
+              "Writes tests to validate behavior",
+              "Focuses tests where risk of failure is most likely"
+            ],
+            "expectations": {
+              "level-59": 1,
+              "level-60": 1,
+              "level-61": 2,
+              "level-62": 2,
+              "level-63": 2,
+              "level-64": 3
+            }
+          },
+          {
+            "id": "communicates-impact-of-issues-clearly",
+            "name": "Communicates impact of issues clearly",
+            "group": "Quality Code and Engineering Lifecycle",
+            "descriptions": [
+              "Describes issues without context",
+              "Explains impact to users or systems",
+              "Frames issues in terms of customer impact"
+            ],
+            "expectations": {
+              "level-59": 1,
+              "level-60": 2,
+              "level-61": 2,
+              "level-62": 2,
+              "level-63": 3
+            }
+          },
+          {
+            "id": "improves-sdlc-process",
+            "name": "Improves SDLC process",
+            "group": "Quality Code and Engineering Lifecycle",
+            "descriptions": [
+              "Follows existing practices",
+              "Suggests incremental improvement",
+              "Drives systemic improvments across the org"
+            ],
+            "expectations": {
+              "level-60": 1,
+              "level-61": 1,
+              "level-62": 2,
+              "level-63": 2,
+              "level-64": 3
+            }
+          },
+          {
+            "id": "uses-metrics-to-improve-team-and-system-quality-and-health",
+            "name": "Uses metrics to improve team and system quality and health",
+            "group": "Quality Code and Engineering Lifecycle",
+            "descriptions": [
+              "Tracks metrics when asked",
+              "Uses metrics to guide improvmeents",
+              "Creates feedback loops for continuous improvement"
+            ],
+            "expectations": {
+              "level-60": 1,
+              "level-61": 1,
+              "level-62": 2,
+              "level-63": 2,
+              "level-64": 3
             }
           }
         ]
       },
       {
-        "id": "behaviors",
-        "name": "Behaviors",
+        "id": "data",
+        "name": "Data",
         "skills": [
           {
-            "id": "builds-trust",
-            "name": "Builds trust with the people around them",
-            "description": "Keeps confidences, gives credit, and is consistent in what they say to different people.",
+            "id": "can-design-a-durable-data-schema-that-adapts-to-change",
+            "name": "Can design a durable data schema that adapts to change",
+            "group": "Product, Service, Technical Design, and Implementation",
             "descriptions": [
-              "Peers rarely seek them out to discuss problems or early ideas.",
-              "Peers on their own team bring them problems and early ideas.",
-              "People across teams seek them out, and they keep confidences and give credit publicly."
+              "Designs schema for the current needs",
+              "Abstracts to allow for evolution",
+              "Creates schemas that hand change with minial disruption"
             ],
             "expectations": {
-              "level-developing": 1,
-              "level-senior": 2,
-              "level-staff": 3
+              "level-61": 1,
+              "level-62": 2,
+              "level-63": 2,
+              "level-64": 3
             }
           },
           {
-            "id": "shares-knowledge",
-            "name": "Shares what they learn",
-            "description": "Makes their knowledge available to others through docs, demos, or pairing.",
+            "id": "uses-data-to-accurately-measure-things",
+            "name": "Uses data to accurately measure things",
+            "group": "Product, Service, Technical Design, and Implementation",
             "descriptions": [
-              "Answers questions when asked directly.",
-              "Writes down or demos what they learned so others can reuse it.",
-              "Regularly runs sessions or writes guides that other teams use."
+              "Uses metric inconsistently",
+              "Defines and tracks meaningful metrics",
+              "Creates shared metrics that drive decisions across the team"
             ],
             "expectations": {
-              "level-developing": 1,
-              "level-senior": 2,
-              "level-principal": 3
+              "level-60": 1,
+              "level-61": 2,
+              "level-62": 2,
+              "level-63": 3
             }
           },
           {
-            "id": "raises-disagreement-constructively",
-            "name": "Raises disagreement openly and constructively",
-            "description": "States disagreement in the room with reasons, then commits to the decision.",
+            "id": "uses-data-to-pursuade-not-just-convince",
+            "name": "Uses data to pursuade (not just convince)",
+            "group": "Product, Service, Technical Design, and Implementation",
             "descriptions": [
-              "Keeps disagreement private or raises it only after a decision is made.",
-              "Raises disagreement in the meeting, though not always with a proposed alternative.",
-              "Raises disagreement with evidence and an alternative, then commits once a decision is made."
+              "Presents data without a narrative",
+              "Uses data to support arguments",
+              "Frames data to shift decisions and priorities"
             ],
             "expectations": {
-              "level-developing": 1,
-              "level-senior": 2,
-              "level-staff": 3
+              "level-62": 1,
+              "level-63": 2,
+              "level-64": 2,
+              "level-65": 3
             }
+          },
+          {
+            "id": "can-identify-data-quality-issues",
+            "name": "Can identify data quality issues",
+            "group": "Quality Code and Engineering Lifecycle",
+            "descriptions": [
+              "Notices obvious errors",
+              "Detects inconsistencies and gaps",
+              "Builds systems to proactively identify quality issues"
+            ],
+            "expectations": {
+              "level-60": 1,
+              "level-61": 2,
+              "level-62": 2,
+              "level-63": 3
+            }
+          },
+          {
+            "id": "can-express-compelx-relationships-with-joins-walks-etc",
+            "name": "Can express compelx relationships with joins/walks etc",
+            "group": "Product, Service, Technical Design, and Implementation",
+            "descriptions": [
+              "Writes basic queries",
+              "Handles compelx joins",
+              "Models and queries complex data efficiently and can transform data as needed"
+            ],
+            "expectations": {
+              "level-60": 1,
+              "level-61": 2,
+              "level-62": 2,
+              "level-63": 3
+            }
+          },
+          {
+            "id": "can-identity-trends-in-data",
+            "name": "Can identity trends in data",
+            "group": "Product, Service, Technical Design, and Implementation",
+            "descriptions": [
+              "Spots simple patterns",
+              "Identifies meaningful trends",
+              "Extracts insights that inform strategy"
+            ],
+            "expectations": {
+              "level-59": 1,
+              "level-60": 2,
+              "level-61": 2,
+              "level-62": 2,
+              "level-63": 3
+            }
+          },
+          {
+            "id": "uses-data-to-detect-and-resolve-issues-faced-by-customers",
+            "name": "Uses data to detect and resolve issues faced by customers",
+            "group": "Customer Focus",
+            "descriptions": [
+              "Reacts to reported issues",
+              "Uses data to identify and fix issues",
+              "Creates systems to proactively detect customer issues"
+            ],
+            "expectations": {
+              "level-59": 1,
+              "level-60": 1,
+              "level-61": 2,
+              "level-62": 2,
+              "level-63": 3
+            }
+          },
+          {
+            "id": "can-query-data-to-get-accurate-results",
+            "name": "Can query data to get accurate results",
+            "group": "",
+            "descriptions": [
+              "",
+              "",
+              ""
+            ],
+            "expectations": {
+              "level-59": 1,
+              "level-60": 2,
+              "level-61": 2,
+              "level-62": 2,
+              "level-63": 3,
+              "level-64": 3,
+              "level-65": 3
+            },
+            "description": "Knowledge of and ability to use database querying languages, tools, and/or applications for purposes such as obtaining, analyzing, structuring, and manipulating data."
+          },
+          {
+            "id": "can-create-a-data-product-that-s-resilient-to-change",
+            "name": "Can create a data product that's resilient to change",
+            "group": "",
+            "descriptions": [
+              "",
+              "",
+              ""
+            ],
+            "expectations": {
+              "level-59": 1,
+              "level-60": 1,
+              "level-61": 2,
+              "level-62": 2,
+              "level-63": 2,
+              "level-64": 3,
+              "level-65": 3
+            },
+            "description": "Knowledge of Data Architecture, the process and the outcome of analyzing the overall structure and the logical interrelationships of how data fits together throughout the organization."
+          },
+          {
+            "id": "can-safely-manage-data-ensuring-appropriate-data-handling",
+            "name": "Can safely manage data ensuring appropriate data handling",
+            "group": "",
+            "descriptions": [
+              "",
+              "",
+              ""
+            ],
+            "expectations": {
+              "level-61": 1,
+              "level-62": 1,
+              "level-63": 2,
+              "level-64": 2,
+              "level-65": 3
+            },
+            "description": "Knowledge of data governance, the application of data quality, data management, business process management, and risk management surrounding the handling of data."
+          },
+          {
+            "id": "ensures-data-is-accurate-and-clean",
+            "name": "Ensures data is accurate and clean",
+            "group": "",
+            "descriptions": [
+              "",
+              "",
+              ""
+            ],
+            "expectations": {
+              "level-59": 1,
+              "level-60": 1,
+              "level-61": 2,
+              "level-62": 2,
+              "level-63": 3,
+              "level-64": 3,
+              "level-65": 3
+            },
+            "description": "The ability to detect and correct corrupt or inaccurate records from a record set, table, or database and refers to identifying incomplete, incorrect, inaccurate, or irrelevant parts of the data and then replacing, modifying, or deleting as needed to maintain the integrity of the data."
+          },
+          {
+            "id": "identifies-the-correct-data-structure-for-the-data-and-customer-scenario",
+            "name": "Identifies the correct data structure for the data and customer scenario",
+            "group": "",
+            "descriptions": [
+              "",
+              "",
+              ""
+            ],
+            "expectations": {
+              "level-60": 1,
+              "level-61": 1,
+              "level-62": 2,
+              "level-63": 2,
+              "level-64": 3,
+              "level-65": 3
+            },
+            "description": "Knowledge of data structures, which consist of data organization, management, and storage formats that enable efficient access and modifications. This includes a collection of data values, the relationships among them, and the functions or operations that can be applied to the data."
+          },
+          {
+            "id": "ability-to-use-multiple-data-paltforms-and-tools",
+            "name": "Ability to use multiple data paltforms and tools",
+            "group": "",
+            "descriptions": [
+              "",
+              "",
+              ""
+            ],
+            "expectations": {
+              "level-59": 1,
+              "level-60": 1,
+              "level-61": 2,
+              "level-62": 2,
+              "level-63": 2,
+              "level-64": 3,
+              "level-65": 3
+            },
+            "description": "Knowledge of high-level data concepts related to structured and unstructured databases. This may include a knowledge of pipelines for reliable and timely data processing."
+          },
+          {
+            "id": "can-process-data-at-scale",
+            "name": "Can process data at scale",
+            "group": "",
+            "descriptions": [
+              "",
+              "",
+              ""
+            ],
+            "expectations": {
+              "level-59": 1,
+              "level-60": 1,
+              "level-61": 2,
+              "level-62": 2,
+              "level-63": 3,
+              "level-64": 3,
+              "level-65": 3
+            },
+            "description": "Knowledge of and ability to use big data, which includes ways to analyze, systematically extract information from, or otherwise deal with data sets that are too large or complex to be dealt with by traditional data-processing application software."
+          },
+          {
+            "id": "collaboration-across-boarders",
+            "name": "Collaboration across boarders",
+            "group": "",
+            "descriptions": [
+              "",
+              "",
+              ""
+            ],
+            "expectations": {
+              "level-59": 1,
+              "level-60": 1,
+              "level-61": 2,
+              "level-62": 2,
+              "level-63": 2,
+              "level-64": 3,
+              "level-65": 3
+            },
+            "description": "Collaboration across teams with stakeholders to ensure data products meet customer needs"
+          },
+          {
+            "id": "can-drive-clarity-from-ambiguous-or-unclear-requirements",
+            "name": "Can drive clarity from ambiguous or unclear requirements",
+            "group": "",
+            "descriptions": [
+              "",
+              "",
+              ""
+            ],
+            "expectations": {
+              "level-59": 1,
+              "level-60": 1,
+              "level-61": 2,
+              "level-62": 2,
+              "level-63": 2,
+              "level-64": 3,
+              "level-65": 3
+            },
+            "description": "Can translate ambiguous or unclear requirements into concrete queries by considering both customer needs and data realities"
+          },
+          {
+            "id": "can-create-data-pipelines-to-process-large-scale-data-accurately",
+            "name": "Can create data pipelines to process large scale data accurately",
+            "group": "",
+            "descriptions": [
+              "",
+              "",
+              ""
+            ],
+            "expectations": {
+              "level-59": 1,
+              "level-60": 1,
+              "level-61": 2,
+              "level-62": 2,
+              "level-63": 2,
+              "level-64": 3,
+              "level-65": 3
+            },
+            "description": "Can create and manage a complex processing DAG to create timely and accurate data products"
+          },
+          {
+            "id": "can-manage-data-governance-and-handling-requirements",
+            "name": "Can manage data governance and handling requirements",
+            "group": "",
+            "descriptions": [
+              "",
+              "",
+              ""
+            ],
+            "expectations": {
+              "level-59": 1,
+              "level-60": 2,
+              "level-61": 2,
+              "level-62": 3,
+              "level-63": 3,
+              "level-64": 3,
+              "level-65": 3
+            },
+            "description": "Ensures that data is processed and handled in secure ways"
+          },
+          {
+            "id": "can-communicate-clearly-about-technical-concepts",
+            "name": "Can communicate clearly about technical concepts",
+            "group": "",
+            "descriptions": [
+              "",
+              "",
+              ""
+            ],
+            "expectations": {},
+            "description": "The ability to adapt communications around different technologies, products, and services to the audience's level of understanding."
+          },
+          {
+            "id": "understanding-of-security-basics-across-the-cloud",
+            "name": "Understanding of security basics across the cloud",
+            "group": "",
+            "descriptions": [
+              "",
+              "",
+              ""
+            ],
+            "expectations": {
+              "level-59": 1,
+              "level-60": 1,
+              "level-61": 2,
+              "level-62": 2,
+              "level-63": 2,
+              "level-64": 2,
+              "level-65": 3
+            },
+            "description": "The ability to explain and identify security issues across SaaS, PaaS, and IaaS offerings"
           }
         ]
       }

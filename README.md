@@ -19,7 +19,7 @@ Writing links to Substack and the LinkedIn link are set in `_config.yml` (`subst
 
 To add a Career Basics chapter, add the Markdown file to `_posts/`, then list its slug in `_data/career_basics.yml` under both `parts` and `order`.
 
-The assessment's default baseline is a short generic example in `tools/behavioral-skills/example-baseline.json`; replace it with a public-safe matrix when one is ready. Keep IDs stable for unchanged skills and levels so exported assessments remain comparable. The tool saves work in the current browser and exchanges versioned JSON files, with no server-side storage.
+The assessment's public default baseline lives in `tools/behavioral-skills/example-baseline.json`. Keep IDs stable for unchanged skills and levels so exported assessments remain comparable; use only public-safe content. The tool saves work in the current browser and exchanges versioned JSON files, with no server-side storage.
 
 ## Local preview
 
